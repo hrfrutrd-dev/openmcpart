@@ -3,6 +3,12 @@
 このリポジトリは「AI agent に渡したら、その agent が作る UI の見た目が AI らしくなくなる」ための道具箱です。
 あなた（agent）がこのファイルを読んだ時点で、以降の UI 作業は以下のルールと手順に従ってください。
 
+> **MCP・pip なしでも成立する（リポジトリを読むだけ）**
+> 入口はこのファイル → [examples/design/](examples/design/)（Before/After の実例を読む・見る）→
+> [docs/DESIGN_SYSTEM.md](docs/DESIGN_SYSTEM.md)（値を引く）。これだけで規範は伝わる。
+> MCP サーバーも CLI も「検証を速くする道具」にすぎない。無い環境では
+> [§1b インストールなし検証](#1b-インストールなし検証mcp-も-pip-も使わない場合)（bare Python / grep）で代替する。
+
 ---
 
 ## 0. このリポジトリのゴール
@@ -29,7 +35,57 @@
    - `audit` の findings は**欠陥候補**。high 以上は必ず直す。
    - `slop` の findings は**美的ヒューリスティック**。ブランド適合を優先し、該当しない指摘は理由付きで waive してよい（無視ではなく判断）。
    - MCP クライアント経由なら同名ツール（`audit_project` / `scan_ai_tells` / `critique_ai_look`）を使う。
+   - **CLI/MCP が無い（リポジトリを見せるだけの）環境**では §1b の bare Python / grep 検証で代替する。検証なしで完了としない。
 6. **コントラストを測る**: 本文色は AA（4.5:1）、大きい見出しでも 3:1 以上。`check_color_contrast` か実測で確認する。
+
+---
+
+## 1b. インストールなし検証（MCP も pip も使わない場合）
+
+このリポジトリは **clone しただけの bare Python（標準ライブラリのみ）** で検証できる。
+ツール実装（`src/openmcpart/tools/`）は標準ライブラリだけで動く。pip install は不要。
+
+```bash
+# 対象パス（web/ や成果物のディレクトリ）を差し替えて実行
+PYTHONPATH=src python3 - <<'PY'
+from openmcpart.tools.slop import tool_scan_ai_tells
+from openmcpart.tools.project_audit import tool_audit_project
+
+target = "web"                       # ← 検証したいパス
+score = tool_scan_ai_tells(target)["score"]
+findings = tool_audit_project(target)["findings"]
+print("slop score:", score, "(目標 0〜20)")
+for f in findings:
+    print(f["severity"], f["code"], f["source"])   # high 以上は0件が目標
+PY
+```
+
+1行だけ欲しい場合:
+
+```bash
+PYTHONPATH=src python3 -c "from openmcpart.tools.slop import tool_scan_ai_tells as s; print(s('web')['score'])"
+```
+
+**Python も使わない場合**は grep で主要ルールだけ見る（粗い・誤検出あり。正式版は上記 scanner）:
+
+```bash
+# 紫グラデ / グラデ文字
+grep -rniE "linear-gradient\([^)]*(8b5cf6|7c3aed|6366f1|3b82f6|a855f7)" --include='*.css' --include='*.html' .
+grep -rni "background-clip" --include='*.css' --include='*.html' .
+# 過大角丸（≥24px / ≥1.5rem）と pill
+grep -rniE "border-radius: *(9999px|[2-9][0-9]px|[1-9][0-9]{2,}px|1\.[5-9]rem|[2-9][0-9]*rem)" --include='*.css' .
+# グラス表現
+grep -rni "backdrop-filter" --include='*.css' .
+# overshoot イージング（y > 1）
+grep -rniE "cubic-bezier\([^)]*, *1\.[0-9]+" --include='*.css' .
+# 絵文字のアイコン利用（GNU grep。macOS は上記 Python 検証を使う）
+grep -rnP "[\x{1F300}-\x{1FAFF}\x{2728}\x{2705}\x{274C}\x{2B50}\x{26A1}]" --include='*.html' --include='*.vue' .
+```
+
+**読み方**: 単発ヒットはノート、複数の tell が同居して初めて直す（§4 の密度ルール）。
+コントラストは [docs/DESIGN_SYSTEM.md](docs/DESIGN_SYSTEM.md) §1 の実測ペア表をそのまま流用してよい。
+`examples/design/` の Before ペインと `_example.css`（`.gx-*`）は**意図的にヒットする教材**なので、
+スキャン対象から外すか、対象を `web/` と成果物に絞る。
 
 ---
 
@@ -130,6 +186,8 @@ MCP サーバー経由の場合はサーバーの prompts（`design_critique_pro
 ---
 
 ## 6. 完了条件
+
+（MCP/CLI が無い環境では各項目を §1b の bare Python / grep 検証で代替する。**検証なしで完了にしない。**）
 
 - [ ] `openmcpart audit <対象> --fail-on high` が0件
 - [ ] `openmcpart slop <対象> --max-score 20` を超えない（超えた指摘は waive 理由を報告に書いた）

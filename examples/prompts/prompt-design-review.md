@@ -18,6 +18,7 @@
 openmcpart audit  <path> --format markdown   # 欠陥（contrast / aria / label）
 openmcpart slop   <path> --format markdown   # AI-tell の密度スコア
 # サーバー上なら: critique_ai_look（トロップ）, scan_ai_tells（視覚的 tell）
+# CLI が無い環境: AGENTS.md §1b の bare Python（PYTHONPATH=src python3 …、標準ライブラリのみ）
 ```
 
 ### 2. ルールと突き合わせる

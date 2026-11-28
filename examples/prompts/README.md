@@ -31,3 +31,6 @@ $AGENT examples/prompts/prompt-sophisticated-ui.md "オンボーディング画�
 - 対象リポジトリにこのリポジトリが**同梱**されていれば、相対パスの参照がそのまま通る。
 - 同梱しない場合は、`AGENTS.md` ＋ `examples/design/` ＋ `docs/DESIGN_SYSTEM.md` の3点を
   一緒に渡すこと（プロンプトはこの3点を前提に書かれている）。
+- **コマンドが無い環境でも回る**: `openmcpart` CLI / MCP が使えない場合、各プロンプトの完了条件は
+  AGENTS.md §1b の bare Python 検証（`PYTHONPATH=src python3 …`、標準ライブラリのみ）に
+  置き換えてよい。**検証なしで完了にしない**点は同じ。

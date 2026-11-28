@@ -45,3 +45,6 @@ openmcpart slop web/ --max-score 0    # サイト本体は0点
 
 `openmcpart slop .`（リポジトリ全体）は**高くなるのが正常** — Before ペインと `.gx-*` が意図的な教材。
 スコアのゲートは成果物と `web/` に対して使う。
+
+CLI が無い（リポジトリを見せるだけの）環境では AGENTS.md §1b の bare Python 検証
+（`PYTHONPATH=src python3 -c "…"`、標準ライブラリのみ）で同じことを確認できる。

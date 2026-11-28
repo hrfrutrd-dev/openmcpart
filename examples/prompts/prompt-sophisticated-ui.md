@@ -40,6 +40,9 @@ openmcpart audit <成果物のパス> --fail-on high    # 0 findings
 openmcpart slop  <成果物のパス> --max-score 20     # 20超は waiver 理由を明記
 ```
 
+> **CLI/MCP が無い環境**: AGENTS.md §1b の bare Python 検証
+> （`PYTHONPATH=src python3 -c "…"`、標準ライブラリのみ）で代替する。**検証なしで完了にしない。**
+
 - 本文コントラスト 4.5:1 以上（`check_color_contrast` で実測）。
 - `:focus-visible` リング、skip-link、`prefers-reduced-motion` 対応、見出し階層の飛躍なし。
 - フォームには `label for`、画像には `alt`、`html lang` と空でない `title`。

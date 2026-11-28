@@ -49,6 +49,8 @@ openmcpart audit <path> --fail-on high    # 0 findings
 openmcpart slop  <path> --max-score 20     # 旧スコアからの低下を報告
 ```
 
+> **CLI/MCP が無い環境**: AGENTS.md §1b の bare Python / grep 検証で代替する。
+
 ## 硬い制約
 
 - アクセシビリティは**維持または向上**させる。Before が持っていた `lang` / `title` / `label` /

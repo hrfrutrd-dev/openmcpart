@@ -57,6 +57,8 @@ openmcpart audit <path> --fail-on high    # 0 findings（旧 findings との差�
 openmcpart slop  <path> --max-score 20     # 旧スコアからの低下を数値で報告
 ```
 
+> **CLI/MCP が無い環境**: AGENTS.md §1b の bare Python 検証で代替する（リポジトリを読むだけの経路でも検証は残す）。
+
 - 既存テストが全て通る（`pytest` / `node …` など、リポジトリの指示に従う）。
 - コントラスト実測、focus ring、reduced-motion、見出し階層を確認。
 
