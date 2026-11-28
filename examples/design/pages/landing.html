@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Landing — design examples — openmcpart</title>
+  <meta name="description" content="Paper & Ink のランディングページ参照実装。非対称ヒーローと実数、ヘアラインの構成。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fragment+Mono&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500&family=Noto+Sans+JP:wght@400;500&family=Shippori+Mincho:wght@500;600&display=swap">
+  <link rel="stylesheet" href="../../web/css/style.css">
+</head>
+<body class="grain">
+  <a class="skip-link" href="#main">本文へスキップ</a>
+
+  <header class="site-header">
+    <div class="container site-header-inner">
+      <a class="brand" href="../index.html">
+        <svg class="brand-mark" viewBox="0 0 16 16" aria-hidden="true">
+          <circle cx="8" cy="8" r="6.6" fill="none" stroke="currentColor" stroke-width="1.4"/>
+          <path d="M8 1.4a6.6 6.6 0 0 1 0 13.2z" fill="currentColor"/>
+        </svg>
+        <span class="brand-name">openmcpart</span>
+        <span class="mono dim">landing</span>
+      </a>
+      <nav class="site-nav" aria-label="Examples">
+        <a href="../index.html">Catalog</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="editorial.html">Editorial</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero: asymmetric 7/5, real numbers, no gradient text -->
+    <section class="section-tight container">
+      <div class="grid-12">
+        <div class="col-7">
+          <p class="eyebrow">Paper &amp; Ink — Page A</p>
+          <h1>ツールは19。<br>装飾は線だけ。</h1>
+          <p class="lede measure" style="margin-top:24px">
+            openmcpart の参照ランディング。中央揃えもグラデ文字も使わず、
+            左に言葉、右に仕様書を置く。信頼は形容詞ではなく数値が担う。
+          </p>
+          <div class="row-6" style="margin-top:32px">
+            <a class="btn btn-primary" href="#proof">実物を見る</a>
+            <a class="btn btn-secondary" href="../index.html">例の索引へ</a>
+          </div>
+          <dl class="hero-stats" style="margin-top:48px">
+            <div>
+              <dt>Tools</dt>
+              <dd>19</dd>
+            </div>
+            <div>
+              <dt>Audit findings</dt>
+              <dd>0</dd>
+            </div>
+            <div>
+              <dt>Network calls</dt>
+              <dd>0</dd>
+            </div>
+            <div>
+              <dt>Line spacing</dt>
+              <dd>1.75</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="col-5" style="display:flex;align-items:flex-end">
+          <aside class="proof-sheet" aria-label="仕様書">
+            <p class="proof-sheet-title mono">
+              <span>Spec sheet</span>
+              <span>rev.03</span>
+            </p>
+            <dl class="proof-rows">
+              <div class="proof-row">
+                <dt>Transport</dt>
+                <dd>stdio / sse / http</dd>
+              </div>
+              <div class="proof-row">
+                <dt>License</dt>
+                <dd>MIT / Python 3.10+</dd>
+              </div>
+              <div class="proof-row">
+                <dt>Type scale</dt>
+                <dd>13 / 15 / 20 / 36 / 56</dd>
+              </div>
+              <div class="proof-row">
+                <dt>Accent</dt>
+                <dd>#c45a3c</dd>
+              </div>
+              <div class="proof-row">
+                <dt>Rule</dt>
+                <dd>0.5px hairline</dd>
+              </div>
+            </dl>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Feature band: ink inverted, dense -->
+    <section class="section-tight">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">What it does</p>
+            <h2>編集室の道具を、<br>そのまま工程に入れる。</h2>
+          </div>
+          <p class="measure">
+            パレット生成からアクセシビリティ監査までを MCP サーバー1本で。
+            ツールはすべて静的ヒューリスティックで、外部APIにも書き込みにも触れない。
+          </p>
+        </div>
+
+        <div class="card-grid card-grid--3" style="margin-top:48px">
+          <article class="card card--dark">
+            <p class="mono dim">01 — Generate</p>
+            <h3 style="margin-top:10px">パレットを組む</h3>
+            <p class="text-small" style="margin-top:10px;color:#b9b5ad">
+              <code>generate_sophisticated_ui</code> がプロファイルから背景・面・文字・罫線・アクセントを一括生成。
+              境界のコントラストもその場で計算する。
+            </p>
+          </article>
+          <article class="card">
+            <p class="mono dim">02 — Critique</p>
+            <h3 style="margin-top:10px">文章を削る</h3>
+            <p class="text-small" style="margin-top:10px">
+              <code>critique_ai_look</code> はトロップを検出して密度スコアを返す。
+              「美しい」「シームレス」は0点に近づく。
+            </p>
+          </article>
+          <article class="card">
+            <p class="mono dim">03 — Audit</p>
+            <h3 style="margin-top:10px">欠陥を測る</h3>
+            <p class="text-small" style="margin-top:10px">
+              <code>audit_ui_code</code> は静的で読み取り専用。ラベル欠落とコントラスト不足を
+              <code>path:line</code> 付きで返す。
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Proof: report panel -->
+    <section class="section-tight container" id="proof">
+      <div class="grid-12">
+        <div class="col-4">
+          <p class="eyebrow">Output</p>
+          <h2 style="font-size:clamp(28px,3vw,40px)">出力は<br>レポートの形で。</h2>
+          <p class="text-small" style="margin-top:16px;color:var(--ink-2)">
+            マークダウンはそのままチケットに貼れる。confidence と fix の手順が必ず付く。
+          </p>
+        </div>
+        <div class="col-8">
+          <div class="report">
+            <div class="report-head">
+              <span class="mono">audit_ui_code — findings</span>
+              <span class="mono dim">0.8s</span>
+            </div>
+            <div class="report-body">
+              <p class="report-rule">### <span style="color:var(--accent-ink)">[HIGH]</span> text-contrast-low</p>
+              <ul>
+                <li><strong>Source:</strong> <code>src/theme.css:88</code></li>
+                <li><strong>Confidence:</strong> 0.92</li>
+                <li><strong>Fix:</strong> <code>--ink-3</code>（#716d64）へ差し替え。紙色背景で 5.02:1 を満たす。</li>
+                <li><strong>Reference:</strong> WCAG 2.2 SC 1.4.3</li>
+              </ul>
+              <p class="report-rule">### <span style="color:var(--accent-ink)">[MEDIUM]</span> form-control-label-missing</p>
+              <ul>
+                <li><strong>Source:</strong> <code>src/components/Search.vue:12</code></li>
+                <li><strong>Confidence:</strong> 0.88</li>
+                <li><strong>Fix:</strong> <code>&lt;label for="q"&gt;</code> を追加、または <code>aria-label="検索"</code>。</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Closing: centered justified for endings only -->
+    <section class="section-tight container">
+      <div class="closing">
+        <p class="eyebrow">Try it</p>
+        <p class="closing-line">線を増やさずに、情報を増やす。</p>
+        <div class="row-6" style="justify-content:center;margin-top:32px">
+          <a class="btn btn-primary" href="../index.html">例をめぐる</a>
+          <a class="btn btn-secondary" href="../../web/playground.html">Playground</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container example-footer">
+    <span>examples/design — landing</span>
+    <span><a href="../index.html">← Catalog</a> · <a href="dashboard.html">Next: dashboard →</a></span>
+  </footer>
+</body>
+</html>

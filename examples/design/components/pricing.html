@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>料金表 — design examples — openmcpart</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fragment+Mono&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500&family=Noto+Sans+JP:wght@400;500&family=Shippori+Mincho:wght@500;600&display=swap">
+  <link rel="stylesheet" href="../../web/css/style.css">
+  <link rel="stylesheet" href="../_example.css">
+</head>
+<body class="grain">
+  <header class="site-header">
+    <div class="container site-header-inner">
+      <a class="brand" href="../index.html">
+        <svg class="brand-mark" viewBox="0 0 16 16" aria-hidden="true">
+          <circle cx="8" cy="8" r="6.6" fill="none" stroke="currentColor" stroke-width="1.4"/>
+          <path d="M8 1.4a6.6 6.6 0 0 1 0 13.2z" fill="currentColor"/>
+        </svg>
+        <span class="brand-name">openmcpart</span>
+        <span class="mono dim">examples</span>
+      </a>
+      <nav class="site-nav" aria-label="Examples">
+        <a href="../index.html">Catalog</a>
+        <a href="../../web/index.html">Site</a>
+        <a href="https://github.com/hrfrutrd-dev/openmcpart" target="_blank" rel="noopener noreferrer">GitHub&nbsp;↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="example-main">
+    <section class="example-intro container">
+      <p class="eyebrow">Component 09 — Pricing</p>
+      <h1>料金表</h1>
+      <p class="lede measure">
+        「おすすめ」を scale(1.05) と紫枠で叫ばせない。等しい3枚のうち1枚だけ面を反転し、
+        比較の基準を数値と等幅で揃える。
+      </p>
+    </section>
+
+    <section class="container">
+      <h2 class="sr-only">Before / After の比較</h2>
+      <div class="split">
+        <div class="split-pane split-pane--before">
+          <div class="split-head">
+            <span class="mono">pricing / generic</span>
+            <span class="verdict">Before</span>
+          </div>
+          <div class="split-stage split-stage--top">
+            <div class="gx-stage" style="width:100%">
+              <div class="gx-pricing" style="grid-template-columns:1fr">
+                <div class="gx-price-card gx-price-card--popular">
+                  <span class="gx-badge">Most Popular ✨</span>
+                  <div class="gx-price">$29</div>
+                  <ul>
+                    <li>Unlimited projects</li>
+                    <li>Priority support</li>
+                    <li>Advanced analytics</li>
+                  </ul>
+                  <button class="gx-btn" type="button" style="width:100%">Start Free Trial</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="split-notes">
+            <h3>何が起きていないか</h3>
+            <ul>
+              <li>scale(1.05) ＋紫枠＋colored shadow が「一番人気」を演技している</li>
+              <li>✅ のリスト記号が絵文字アイコン化</li>
+              <li>年額・単位・無料期間がどこにもない</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="split-pane split-pane--after">
+          <div class="split-head">
+            <span class="mono">pricing / paper-ink</span>
+            <span class="verdict">After</span>
+          </div>
+          <div class="split-stage split-stage--top">
+            <div style="display:grid;gap:12px;width:100%">
+              <div style="display:flex;justify-content:space-between;align-items:baseline;gap:16px;border:var(--rule) solid var(--ink);background:var(--ink);color:var(--paper);padding:20px 24px">
+                <div>
+                  <p class="mono" style="color:#8a8680">Team — recommended</p>
+                  <p style="font-family:var(--font-display);font-size:32px;line-height:1.2;margin-top:4px">$29 <span class="text-small" style="color:#b9b5ad">/ user / month</span></p>
+                </div>
+                <div style="text-align:right">
+                  <p class="text-small" style="color:#b9b5ad">年払い −20%<br>14日間の無料試用</p>
+                </div>
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:baseline;gap:16px;border:var(--rule) solid var(--hairline-2);padding:20px 24px">
+                <div>
+                  <p class="mono dim">Solo</p>
+                  <p style="font-family:var(--font-display);font-size:32px;line-height:1.2;margin-top:4px">$0 <span class="text-small" style="color:var(--ink-3)">/ month</span></p>
+                </div>
+                <p class="text-small" style="color:var(--ink-3);text-align:right">個人開発<br>3プロジェクト</p>
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:baseline;gap:16px;border:var(--rule) solid var(--hairline-2);padding:20px 24px">
+                <div>
+                  <p class="mono dim">Enterprise</p>
+                  <p style="font-family:var(--font-display);font-size:32px;line-height:1.2;margin-top:4px">要相談</p>
+                </div>
+                <p class="text-small" style="color:var(--ink-3);text-align:right">SLA / SSO<br>専任サポート</p>
+              </div>
+            </div>
+          </div>
+          <div class="split-notes">
+            <h3>なぜこうしたか</h3>
+            <ul>
+              <li>行形式（3プラン縦積み）は短い画面でも比較が崩れない</li>
+              <li>recommended は ink の反転面1つ。色を増やさず注目できる</li>
+              <li>価格は tabular・単位付き・実条件（年払い、試用期間）を同じ行に</li>
+              <li>等幅で桁が揃うので、縦に比べて速い</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <dl class="rules">
+        <div class="rules-row">
+          <dt>構成</dt>
+          <dd>3プランを<strong>同じ形</strong>で並べる。scale・shadow・色で1枚だけ浮かせない — <strong>面の反転</strong>で示す。</dd>
+        </div>
+        <div class="rules-row">
+          <dt>数値</dt>
+          <dd>価格は <code>font-variant-numeric: tabular-nums</code>、通貨・単位・支払い周期を必ず添える。</dd>
+        </div>
+        <div class="rules-row">
+          <dt>言葉</dt>
+          <dd>「おすすめ」を絵文字で飾らない。recommendation の理由（機能差）を短文で示す。</dd>
+        </div>
+        <div class="rules-row">
+          <dt>検証</dt>
+          <dd><code>openmcpart slop</code> が oversized-radius / colored-glow / emoji-as-icon を0にすること。</dd>
+        </div>
+      </dl>
+    </section>
+  </main>
+
+  <footer class="container example-footer">
+    <span>examples/design — pricing</span>
+    <span><a href="empty-state.html">← Prev: empty-state</a> · <a href="modal.html">Next: modal →</a></span>
+  </footer>
+</body>
+</html>

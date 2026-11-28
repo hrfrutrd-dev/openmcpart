@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ヒーロー — design examples — openmcpart</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fragment+Mono&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500&family=Noto+Sans+JP:wght@400;500&family=Shippori+Mincho:wght@500;600&display=swap">
+  <link rel="stylesheet" href="../../web/css/style.css">
+  <link rel="stylesheet" href="../_example.css">
+</head>
+<body class="grain">
+  <header class="site-header">
+    <div class="container site-header-inner">
+      <a class="brand" href="../index.html">
+        <svg class="brand-mark" viewBox="0 0 16 16" aria-hidden="true">
+          <circle cx="8" cy="8" r="6.6" fill="none" stroke="currentColor" stroke-width="1.4"/>
+          <path d="M8 1.4a6.6 6.6 0 0 1 0 13.2z" fill="currentColor"/>
+        </svg>
+        <span class="brand-name">openmcpart</span>
+        <span class="mono dim">examples</span>
+      </a>
+      <nav class="site-nav" aria-label="Examples">
+        <a href="../index.html">Catalog</a>
+        <a href="../../web/index.html">Site</a>
+        <a href="https://github.com/hrfrutrd-dev/openmcpart" target="_blank" rel="noopener noreferrer">GitHub&nbsp;↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="example-main">
+    <section class="example-intro container">
+      <p class="eyebrow">Component 04 — Hero</p>
+      <h1>ヒーロー</h1>
+      <p class="lede measure">
+        最も「AIっぽく」なりやすい場所。中央揃え＋グラデ文字＋背景のにじみをやめ、
+        左寄せの非対称と大きな実データで最初の画面を設計する。
+      </p>
+    </section>
+
+    <section class="container">
+      <h2 class="sr-only">Before / After の比較</h2>
+      <div class="split">
+        <div class="split-pane split-pane--before">
+          <div class="split-head">
+            <span class="mono">hero / generic</span>
+            <span class="verdict">Before</span>
+          </div>
+          <div class="split-stage split-stage--top">
+            <div class="gx-stage" style="width:100%">
+              <div class="gx-hero">
+                <span class="gx-badge">🚀 Now with AI</span>
+                <p class="gx-h1" style="margin-top:14px">Elevate Your Workflow</p>
+                <p class="gx-sub">Supercharge your team’s productivity with seamless, beautiful collaboration.</p>
+                <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+                  <button class="gx-btn" type="button">Start for Free</button>
+                  <button class="gx-btn gx-btn--ghost" type="button">Book a Demo</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="split-notes">
+            <h3>何が起きていないか</h3>
+            <ul>
+              <li>中央揃え＋グラデ文字＋radial のにじみ背景 — 調査で最も繰り返される組み合わせ</li>
+              <li>Elevate / Supercharge / seamless は何も言っていない</li>
+              <li>数値が1つもない。信じる理由がデザインの中に存在しない</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="split-pane split-pane--after">
+          <div class="split-head">
+            <span class="mono">hero / paper-ink</span>
+            <span class="verdict">After</span>
+          </div>
+          <div class="split-stage split-stage--top">
+            <div class="grid-12" style="width:100%">
+              <div class="col-7">
+                <p class="eyebrow">MCP Server — Design Tools</p>
+                <h2 style="font-size:clamp(28px,3vw,40px)">紙とインクで、<br>UIを組み立てる。</h2>
+                <p class="text-small" style="margin-top:16px;max-width:34em">
+                  パレットから監査まで19のツール。外部AI APIキー不要、監査は読み取り専用。
+                </p>
+                <div style="display:flex;gap:12px;margin-top:24px;flex-wrap:wrap">
+                  <a class="btn btn-primary" href="#try">試す</a>
+                  <a class="btn btn-secondary" href="#docs">仕様を見る</a>
+                </div>
+                <dl class="hero-stats" style="margin-top:32px;grid-template-columns:repeat(3,1fr)">
+                  <div><dt>Tools</dt><dd>19</dd></div>
+                  <div><dt>Audit score</dt><dd>0</dd></div>
+                  <div><dt>Network</dt><dd>0</dd></div>
+                </dl>
+              </div>
+              <div class="col-5" style="display:flex;align-items:flex-end">
+                <div class="proof-sheet">
+                  <p class="proof-sheet-title mono"><span>Spec</span><span>v1</span></p>
+                  <dl class="proof-rows">
+                    <div class="proof-row"><dt>Transport</dt><dd>stdio / sse / http</dd></div>
+                    <div class="proof-row"><dt>License</dt><dd>MIT / Python 3.10+</dd></div>
+                  </dl>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="split-notes">
+            <h3>なぜこうしたか</h3>
+            <ul>
+              <li>左7カラムに言葉、右5カラムに仕様。非対称が視線の順路をつくる</li>
+              <li>見出しは単色の明朝（Instrument Serif ＋ Shippori Mincho）</li>
+              <li>「19ツール / スコア0 / 通信0」— 実数が信頼を担う</li>
+              <li>背景のにじみなし。余白とヘアラインだけが構造</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <dl class="rules">
+        <div class="rules-row">
+          <dt>構成</dt>
+          <dd><strong>非対称 7/5 または 8/4</strong>。中央揃えは、モーダルと確認ダイアログ以外で使わない。</dd>
+        </div>
+        <div class="rules-row">
+          <dt>言葉</dt>
+          <dd>見出しは固有名詞か動詞の命令形。副題に<strong>実数</strong>（件数・寸法・時間）を最低1つ入れる。</dd>
+        </div>
+        <div class="rules-row">
+          <dt>装飾</dt>
+          <dd>グラデ文字・背景にじみ・グラス・絵文字バッジなし。 eyebrow（mono ラベル）とヘアラインで始める。</dd>
+        </div>
+        <div class="rules-row">
+          <dt>検証</dt>
+          <dd><code>openmcpart slop</code> で gradient-text / purple-gradient / emoji-as-icon が0であること。</dd>
+        </div>
+      </dl>
+    </section>
+  </main>
+
+  <footer class="container example-footer">
+    <span>examples/design — hero</span>
+    <span><a href="navigation.html">← Prev: navigation</a> · <a href="form.html">Next: form →</a></span>
+  </footer>
+</body>
+</html>

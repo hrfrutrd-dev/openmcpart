@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Design examples — openmcpart</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fragment+Mono&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500&family=Noto+Sans+JP:wght@400;500&family=Shippori+Mincho:wght@500;600&display=swap">
+  <link rel="stylesheet" href="../web/css/style.css">
+  <link rel="stylesheet" href="./_example.css">
+</head>
+<body class="grain">
+  <header class="site-header">
+    <div class="container site-header-inner">
+      <a class="brand" href="./index.html">
+        <svg class="brand-mark" viewBox="0 0 16 16" aria-hidden="true">
+          <circle cx="8" cy="8" r="6.6" fill="none" stroke="currentColor" stroke-width="1.4"/>
+          <path d="M8 1.4a6.6 6.6 0 0 1 0 13.2z" fill="currentColor"/>
+        </svg>
+        <span class="brand-name">openmcpart</span>
+        <span class="mono dim">examples</span>
+      </a>
+      <nav class="site-nav" aria-label="Examples">
+        <a href="../web/index.html">Site</a>
+        <a href="../web/playground.html">Playground</a>
+        <a href="https://github.com/hrfrutrd-dev/openmcpart" target="_blank" rel="noopener noreferrer">GitHub&nbsp;↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="example-main">
+    <section class="example-intro container">
+      <p class="eyebrow">Design examples — before / after</p>
+      <h1>見た目の参照実装</h1>
+      <p class="lede measure">
+        それぞれのページに「AIの既定（Before）」と「Paper &amp; Ink（After）」を並べ、
+        判断の理由まで書いてある。値の出典は
+        <a href="../docs/DESIGN_SYSTEM.md" class="underline">DESIGN_SYSTEM.md</a>、
+        動き方は <a href="../AGENTS.md" class="underline">AGENTS.md</a>。
+      </p>
+    </section>
+
+    <section class="container">
+      <h2 class="sr-only">コンポーネント</h2>
+      <div class="card-grid card-grid--2">
+        <a class="card" href="components/button.html">
+          <p class="mono dim">01</p>
+          <h3 style="margin-top:8px">ボタン</h3>
+          <p class="text-small" style="margin-top:8px">Primary / Secondary / Tertiary。44px・角0・120ms。</p>
+        </a>
+        <a class="card" href="components/card.html">
+          <p class="mono dim">02</p>
+          <h3 style="margin-top:8px">カード</h3>
+          <p class="text-small" style="margin-top:8px">影なしで面をつくる。優先度は反転で示す。</p>
+        </a>
+        <a class="card" href="components/navigation.html">
+          <p class="mono dim">03</p>
+          <h3 style="margin-top:8px">ナビゲーション</h3>
+          <p class="text-small" style="margin-top:8px">不透明な帯・現在地は下線。グラス禁止。</p>
+        </a>
+        <a class="card" href="components/hero.html">
+          <p class="mono dim">04</p>
+          <h3 style="margin-top:8px">ヒーロー</h3>
+          <p class="text-small" style="margin-top:8px">非対称7/5＋実数。グラデ文字と中央揃えを捨てる。</p>
+        </a>
+        <a class="card" href="components/form.html">
+          <p class="mono dim">05</p>
+          <h3 style="margin-top:8px">フォーム</h3>
+          <p class="text-small" style="margin-top:8px">線と余白。focus は枠の色。label 必須。</p>
+        </a>
+        <a class="card" href="components/table.html">
+          <p class="mono dim">06</p>
+          <h3 style="margin-top:8px">テーブル</h3>
+          <p class="text-small" style="margin-top:8px">ヘアラインの帯。数値は tabular で右寄せ。</p>
+        </a>
+        <a class="card" href="components/badge.html">
+          <p class="mono dim">07</p>
+          <h3 style="margin-top:8px">バッジ</h3>
+          <p class="text-small" style="margin-top:8px">pill をやめて mono の枠ラベルへ。</p>
+        </a>
+        <a class="card" href="components/empty-state.html">
+          <p class="mono dim">08</p>
+          <h3 style="margin-top:8px">空状態</h3>
+          <p class="text-small" style="margin-top:8px">SVG＋事実＋次の一手。絵文字アイコンなし。</p>
+        </a>
+        <a class="card" href="components/pricing.html">
+          <p class="mono dim">09</p>
+          <h3 style="margin-top:8px">料金表</h3>
+          <p class="text-small" style="margin-top:8px">同じ3枚のうち1枚だけ反転。価格は等幅。</p>
+        </a>
+        <a class="card" href="components/modal.html">
+          <p class="mono dim">10</p>
+          <h3 style="margin-top:8px">ダイアログ</h3>
+          <p class="text-small" style="margin-top:8px">中央揃えが正当な場所。重さはオーバーレイ。</p>
+        </a>
+      </div>
+
+      <h2 style="margin-top:64px">フルページ</h2>
+      <div class="card-grid card-grid--3" style="margin-top:24px">
+        <a class="card" href="pages/landing.html">
+          <p class="mono dim">Page A</p>
+          <h3 style="margin-top:8px">Landing</h3>
+          <p class="text-small" style="margin-top:8px">ツール紹介。非対称ヒーロー＋数値＋レポート面。</p>
+        </a>
+        <a class="card" href="pages/dashboard.html">
+          <p class="mono dim">Page B</p>
+          <h3 style="margin-top:8px">Dashboard</h3>
+          <p class="text-small" style="margin-top:8px">監査ダッシュボード。密度の高いデータ画面。</p>
+        </a>
+        <a class="card" href="pages/editorial.html">
+          <p class="mono dim">Page C</p>
+          <h3 style="margin-top:8px">Editorial</h3>
+          <p class="text-small" style="margin-top:8px">明朝見出しの長文。読みの measure を主役に。</p>
+        </a>
+      </div>
+
+      <dl class="rules">
+        <div class="rules-row">
+          <dt>見方</dt>
+          <dd>各ページの <strong>Before</strong> ペインは意図的に AI の既定を再現したスタイル（<code>_example.css</code> の <code>.gx-*</code>）。使ってはいけない側。After は <code>web/css/style.css</code> のみで描画。</dd>
+        </div>
+        <div class="rules-row">
+          <dt>検証</dt>
+          <dd><code>openmcpart audit .</code> — 0 findings。<code>openmcpart slop web/</code> — score 0。<code>examples/</code> の Before 側は意図的に拾われる（リポジトリ全体のスキャン対象外の前提で CI は <code>web/</code> を見る）。</dd>
+        </div>
+        <div class="rules-row">
+          <dt>流用</dt>
+          <dd>HTML のソースがそのまま部品。view-source でコピーし、<code>web/css/style.css</code> のクラス名・変数のまま使う。</dd>
+        </div>
+      </dl>
+    </section>
+  </main>
+
+  <footer class="container example-footer">
+    <span>examples/design — catalog</span>
+    <span><a href="../AGENTS.md">AGENTS.md</a> · <a href="../docs/DESIGN_SYSTEM.md">DESIGN_SYSTEM.md</a> · <a href="../web/index.html">Site →</a></span>
+  </footer>
+</body>
+</html>

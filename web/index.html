@@ -4,12 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>openmcpart — デザイン支援とローカル監査のMCPサーバー</title>
-  <meta name="description" content="パレット、タイポグラフィ、トークン、アクセシビリティの提案と、ローカルHTML/CSSの読み取り専用監査を提供するMCPサーバー。18ツール / 4リソース / 3プロンプト。">
+  <meta name="description" content="パレット、タイポグラフィ、トークン、アクセシビリティの提案と、ローカルHTML/CSSの読み取り専用監査を提供するMCPサーバー。19ツール / 4リソース / 3プロンプト。">
   <meta name="theme-color" content="#fdfcfa">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ja_JP">
   <meta property="og:title" content="openmcpart — デザイン支援とローカル監査のMCPサーバー">
-  <meta property="og:description" content="提案で終わらず、根拠と差分へ。18のMCPツールと、読み取り専用のローカルHTML/CSS監査。">
+  <meta property="og:description" content="提案で終わらず、根拠と差分へ。19のMCPツールと、読み取り専用のローカルHTML/CSS監査。">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><circle cx='8' cy='8' r='6.6' fill='none' stroke='%23121212' stroke-width='1.4'/><path d='M8 1.4a6.6 6.6 0 0 1 0 13.2z' fill='%23121212'/></svg>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -52,7 +52,7 @@
           </p>
           <h1>紙とインク。<br>0.5pxの線で<br>区切る。</h1>
           <p class="hero-sub">
-            デザイン提案からローカルHTML/CSSの静的監査まで。18のMCPツールを、Claude Desktop・Cursor・VS Codeから。外部AI APIキーは不要です。
+            デザイン提案からローカルHTML/CSSの静的監査まで。19のMCPツールを、Claude Desktop・Cursor・VS Codeから。外部AI APIキーは不要です。
           </p>
           <div class="hero-actions">
             <a class="btn btn-primary" href="./playground.html">Playgroundを開く</a>
@@ -61,7 +61,7 @@
           <dl class="hero-stats">
             <div>
               <dt>Tools</dt>
-              <dd>18</dd>
+              <dd>19</dd>
             </div>
             <div>
               <dt>Resources</dt>
@@ -179,9 +179,9 @@
                 <circle cx="8" cy="8" r="4.25"/>
                 <path d="M8 1v3.5M8 11.5V15M1 8h3.5M11.5 8H15"/>
               </svg>
-              Tool Index — 18 Tools / 4 Resources / 3 Prompts
+              Tool Index — 19 Tools / 4 Resources / 3 Prompts
             </p>
-            <h2 id="tools-title">18の道具を、<br>並べて見る。</h2>
+            <h2 id="tools-title">19の道具を、<br>並べて見る。</h2>
           </div>
           <div class="section-head-side">
             <p class="lede">呼び出し名と用途だけの索引です。その下の証拠欄に、代表的な5本の出力をそのまま載せています。</p>
@@ -281,7 +281,7 @@
             <span class="tool-desc">minimal / brutalism / japaneseなど、方向性の定義を短く。</span>
           </div>
 
-          <p class="tool-group-label mono"><span>Style Direction</span><span class="count">17–18</span></p>
+          <p class="tool-group-label mono"><span>Style Direction</span><span class="count">17–19</span></p>
           <div class="tool-row">
             <span class="tool-num">17</span>
             <span class="tool-name">generate_sophisticated_ui</span>
@@ -291,6 +291,11 @@
             <span class="tool-num">18</span>
             <span class="tool-name">critique_ai_look</span>
             <span class="tool-desc">説明文のスタイルパターンを検出。好みを不具合とは呼ばない。</span>
+          </div>
+          <div class="tool-row">
+            <span class="tool-num">19</span>
+            <span class="tool-name">scan_ai_tells</span>
+            <span class="tool-desc">CSS/HTMLから視覚的なAI-tellを列挙し、密度スコアを返す。</span>
           </div>
         </div>
 
@@ -747,7 +752,7 @@ inputにプログラムから判定できるラベルが見つかりません。
           </p>
           <h2 id="cta-title">触って、<br>確かめる。</h2>
           <p class="lede">
-            5つのサンプルをブラウザで試せます。ここは独立したJavaScriptデモであり、MCPサーバーとの実装一致は保証しません。全18ツールはMCPクライアントで、監査はCLIでお試しください。
+            5つのサンプルをブラウザで試せます。ここは独立したJavaScriptデモであり、MCPサーバーとの実装一致は保証しません。全19ツールはMCPクライアントで、監査はCLIでお試しください。
           </p>
         </div>
         <div class="cta-side">
@@ -790,6 +795,9 @@ inputにプログラムから判定できるラベルが見つかりません。
           <li><a href="../README.md">README</a></li>
           <li><a href="../docs/USAGE_JA.md">Usage</a></li>
           <li><a href="../docs/ARCHITECTURE.md">Architecture</a></li>
+          <li><a href="../AGENTS.md">AGENTS.md</a></li>
+          <li><a href="../examples/design/index.html">Design examples</a></li>
+          <li><a href="../examples/prompts/README.md">Agent prompts</a></li>
           <li><a href="https://modelcontextprotocol.io" target="_blank" rel="noopener noreferrer">MCP Spec&nbsp;↗</a></li>
         </ul>
       </div>

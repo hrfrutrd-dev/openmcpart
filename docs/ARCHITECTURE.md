@@ -2,7 +2,7 @@
 
 ## Overview
 
-`openmcpart` is a Python MCP server for design-system generation and review. It also includes a read-only local CLI for static HTML/CSS project inspection. The MCP server has **18 tools, 4 resources, and 3 prompts**.
+`openmcpart` is a Python MCP server for design-system generation and review. It also includes a read-only local CLI for static HTML/CSS project inspection. The MCP server has **19 tools, 4 resources, and 3 prompts**.
 
 ## Package layout
 
@@ -24,7 +24,7 @@ src/openmcpart/
 
 ## MCP surface
 
-### 18 tools
+### 19 tools
 
 - **Color:** `generate_color_palette`, `check_color_contrast`, `generate_gradient`
 - **Typography:** `suggest_typography_pairing`, `generate_type_scale`
@@ -32,7 +32,7 @@ src/openmcpart/
 - **Design tokens:** `generate_design_tokens`, `generate_tailwind_config`, `extract_project_tokens`
 - **Accessibility and review:** `check_accessibility`, `critique_design`, `suggest_component_variants`, `audit_project`
 - **Branding:** `extract_design_principles`, `generate_moodboard_brief`
-- **Style direction:** `generate_sophisticated_ui`, `critique_ai_look`
+- **Style direction:** `generate_sophisticated_ui`, `critique_ai_look`, `scan_ai_tells`
 
 ### Resources and prompts
 
@@ -45,7 +45,8 @@ src/openmcpart/
 - **SSE** and **streamable HTTP** can be selected with `--transport` or `MCP_TRANSPORT`; HTTP binds to loopback by default (`127.0.0.1`). Set `MCP_HOST=0.0.0.0` only when a container or trusted network boundary requires it.
 - `openmcpart audit <directory>` prints a static audit report.
 - `openmcpart tokens <directory>` extracts local CSS token candidates.
-- Both CLI commands support `--format markdown|json` and `--max-files`.
+- `openmcpart slop <directory>` scores AI-tell density and can gate CI with `--max-score`.
+- All CLI commands support `--format markdown|json` and `--max-files`.
 - `audit` also supports `--fail-on none|low|medium|high|critical` for CI.
 - The root `action.yml` defines a composite GitHub Action; its default threshold is `high`, and it writes a Markdown report to the step summary and exposes its path as `report`.
 

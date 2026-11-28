@@ -11,7 +11,7 @@
 
 対応するTransportやResourcesの範囲はクライアントごとに異なります。
 
-デザイン支援・トークン生成・静的UI監査を、18のMCPツールとして提供します。`audit_project` と `extract_project_tokens` がローカルの静的監査とトークン抽出を担当します。
+デザイン支援・トークン生成・静的UI監査を、19のMCPツールとして提供します。`audit_project` と `extract_project_tokens` がローカルの静的監査とトークン抽出を担当します。
 Paper & Inkなどの美的方向性は**選択可能なスタイルプリセット**であり、紫・角丸・影を一律に禁止する普遍的な品質基準ではありません。
 
 - **Web Demo**: `web/index.html` - スタイルプリセットのデモ
@@ -50,11 +50,32 @@ Paper & Inkなどの美的方向性は**選択可能なスタイルプリセッ�
 | Bouncy scale hover | 背景色で応える、120ms |
 | 詰め込み 80px余白 | 96-128px、余白を設計する |
 
-詳細: `web/` フォルダのデモサイトがスタイルの実例です。
+詳細: `web/` フォルダのデモサイトがスタイルの実例です。判断ルール・参照実装・完成プロンプトは下の「AIエージェントで使う」を参照。
 
 ---
 
-## 提供ツール (18 tools)
+## AIエージェントで使う（Hand-off）
+
+このリポジトリをエージェントに渡したとき、成果物の見た目が「AIっぽく」ならないように、
+ルール・実例・プロンプトを一体で整えてあります。
+
+| 資料 | 役割 |
+|------|------|
+| [AGENTS.md](./AGENTS.md) | 判断ルールと作業手順。**最初に読ませる** |
+| [examples/design/](./examples/design/) | Before/After の部品カタログ（10部品＋フルページ3種） |
+| [examples/prompts/](./examples/prompts/) | そのまま渡せる完成プロンプト4本（新規作成・刷新・変換・レビュー） |
+| [docs/DESIGN_SYSTEM.md](./docs/DESIGN_SYSTEM.md) | 値の出典（色・型・間・動き・検証） |
+
+エージェントの完了条件は監査とスコアの実測です:
+
+```bash
+openmcpart audit <成果物> --fail-on high    # 0 findings
+openmcpart slop  <成果物> --max-score 20     # AI-tell密度の上限
+```
+
+---
+
+## 提供ツール (19 tools)
 
 ### Color カラー
 | Tool | 説明 |
@@ -88,6 +109,7 @@ Paper & Inkなどの美的方向性は**選択可能なスタイルプリセッ�
 | `check_accessibility` | コントラスト・サイズ候補 + 手動チェックリスト。適合スコアは出さない |
 | `audit_project` | 指定したローカルHTML/CSSプロジェクトを読み取り専用で静的監査。根拠・WCAG参考・制約を含む |
 | `critique_design` | 説明文の明示的な懸念をキーワード検出し、8原則の手動レビュー項目を提示（画面画像やDOMは解析しません） |
+| `scan_ai_tells` | CSS/HTMLからAI生成UIの視覚的tell（紫グラデ・角丸・絵文字アイコン等）を列挙し、密度スコアを返す |
 | `suggest_component_variants` | UIコンポーネントバリエーション (Button, Card, Input等) |
 
 ### Branding ブランディング
@@ -295,7 +317,7 @@ MCP_TRANSPORT=stdio openmcpart
 
 ## アーキテクチャ
 
-現在は **18 tools / 4 resources / 3 prompts**。構成・Transport・監査の制約は[Architecture](https://github.com/hrfrutrd-dev/openmcpart/blob/main/docs/ARCHITECTURE.md)を参照してください。
+現在は **19 tools / 4 resources / 3 prompts**。構成・Transport・監査の制約は[Architecture](https://github.com/hrfrutrd-dev/openmcpart/blob/main/docs/ARCHITECTURE.md)を参照してください。
 
 - stdioを標準Transportとして使用。SSE／streamable HTTPも実装
 - ランタイム依存はMCP SDKとPydantic。監査ロジックは標準ライブラリ

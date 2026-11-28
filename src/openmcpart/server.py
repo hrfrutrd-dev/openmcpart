@@ -1,7 +1,7 @@
 """
 openmcpart — design tools and read-only local audit over MCP.
 
-Provides 18 tools, 4 resources, and 3 prompts for design-system workflows,
+Provides 19 tools, 4 resources, and 3 prompts for design-system workflows,
 accessibility heuristics, token generation, and local HTML/CSS project review.
 Supports stdio, SSE, and Streamable HTTP transports. Client capabilities and
 setup vary; verify transport and resource/prompt support in the chosen client.
@@ -55,6 +55,7 @@ from .tools.project_audit import (
     tool_audit_project,
     tool_extract_project_tokens,
 )
+from .tools.slop import tool_scan_ai_tells
 
 # Initialize FastMCP server
 mcp = FastMCP(
@@ -72,6 +73,7 @@ mcp = FastMCP(
     - コンポーネント: ボタン、カード等のバリエーション
     - ブランディング: ブランドアーキタイプ、ムードボード
     - 洗練UI: Paper & Inkなど、選択可能な美的方向性
+    - AI-tellスキャン: ソースから「AIっぽさ」のパターンを検出し、密度で採点（美的ヒューリスティック）
     - プロジェクト監査: ローカルのHTML/CSSを読み取り専用で検査し、根拠付きの改善候補を提示
     
     デザインの好みはブランド・ユーザー・用途に合わせてください。特定の角丸、色、影、レイアウトを一律に禁止せず、ユーザーが選んだスタイルや既存のデザインシステムを尊重してください。
@@ -311,6 +313,22 @@ def critique_ai_look(
 
 
 @mcp.tool()
+def scan_ai_tells(
+    project_path: Annotated[str, Field(description="走査するローカルプロジェクトのディレクトリ。明示したパスのみを読み取り、コード実行・ネットワーク通信・書き込みはしません。")],
+    max_files: Annotated[int, Field(description="走査する対象ファイルの上限", ge=1, le=5000)] = 500,
+) -> dict:
+    """ローカルHTML/CSSから「AIっぽさ」のパターンを静的に検出して密度で採点する。
+
+    紫グラデ、過大な角丸、ソフトシャドウ、絵文字アイコン、グラス表現、
+    bounceするhoverなどを、コミュニティ調査で繰り返し挙がる告知に沿って数えます。
+    単発の指摘はノート、テンプレート束が指摘になるようクラスタ倍率を掛けます。
+    これは美的ヒューリスティックであり、アクセシビリティや品質の欠陥ではありません。
+    ブランドに合うパターンはそのまま残してください。
+    """
+    return tool_scan_ai_tells(project_path=project_path, max_files=max_files)
+
+
+@mcp.tool()
 def audit_project(
     project_path: Annotated[str, Field(description="検査するローカルプロジェクトのディレクトリ。明示したパスのみを読み取り、コード実行・ネットワーク通信・書き込みはしません。")],
     max_files: Annotated[int, Field(description="走査する対象ファイルの上限", ge=1, le=5000)] = 500,
@@ -518,6 +536,7 @@ def main(argv: Optional[list[str]] = None):
         openmcpart
         openmcpart audit . --format markdown
         openmcpart tokens ./my-app --format json
+        openmcpart slop ./my-app --max-score 20
     """
     import argparse
     import json
@@ -525,8 +544,10 @@ def main(argv: Optional[list[str]] = None):
     import sys
 
     parser = argparse.ArgumentParser(description="openmcpart — design tools and project audit")
-    parser.add_argument("command", nargs="?", choices=["audit", "tokens"], help="Run a local project command")
-    parser.add_argument("project_path", nargs="?", default=".", help="Project directory for audit/tokens")
+    parser.add_argument(
+        "command", nargs="?", choices=["audit", "tokens", "slop"], help="Run a local project command"
+    )
+    parser.add_argument("project_path", nargs="?", default=".", help="Project directory for audit/tokens/slop")
     parser.add_argument("--format", choices=["markdown", "json"], default="markdown", help="CLI output format")
     parser.add_argument("--max-files", type=int, default=500, help="Maximum number of source files to scan")
     parser.add_argument(
@@ -534,6 +555,12 @@ def main(argv: Optional[list[str]] = None):
         choices=["none", "low", "medium", "high", "critical"],
         default="none",
         help="Return exit code 1 if a finding at this severity or higher is present (audit only)",
+    )
+    parser.add_argument(
+        "--max-score",
+        type=int,
+        default=None,
+        help="Return exit code 1 when the slop score exceeds this threshold (slop only)",
     )
     parser.add_argument(
         "--transport",
@@ -600,9 +627,23 @@ def main(argv: Optional[list[str]] = None):
             print("\n".join(lines))
         return 0
 
+    if args.command == "slop":
+        result = tool_scan_ai_tells(args.project_path, args.max_files)
+        if "error" in result:
+            print(result["error"], file=sys.stderr)
+            return 2
+        if args.format == "json":
+            printable = {key: value for key, value in result.items() if key != "markdown_report"}
+            print(json.dumps(printable, ensure_ascii=False, indent=2))
+        else:
+            print(result["markdown_report"])
+        if args.max_score is not None and result["score"] > args.max_score:
+            return 1
+        return 0
+
     print("Starting openmcpart design MCP server...", file=sys.stderr)
     print(f"Transport: {args.transport}", file=sys.stderr)
-    print("Tools: 18 | Resources: 4 | Prompts: 3", file=sys.stderr)
+    print("Tools: 19 | Resources: 4 | Prompts: 3", file=sys.stderr)
     print("Project audit is local, read-only, and never executes project code.", file=sys.stderr)
 
     if args.transport == "stdio":

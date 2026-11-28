@@ -205,6 +205,31 @@ suggest_component_variants(component="button", style="modern", count=5)
 
 ---
 
+## 11. AI-tellスキャン（slop）
+
+### プロンプト
+```
+このUI、AIっぽい見た目になってない？ 密度も含めてスキャンして
+```
+
+### Agentの動き
+```python
+scan_ai_tells(project_path="./my-app")
+# CLI: openmcpart slop ./my-app --format markdown
+```
+
+### 出力
+- findings: 紫グラデ / oversized-radius / emoji-as-icon など（path:line つき）
+- density score + cluster multiplier（単発は低減点、束で加算）
+- 修正の方向づけ。**美的ヒューリスティック**なので、ブランド適合なら waive 可
+
+### 検証のゲート例
+```bash
+openmcpart slop ./my-app --max-score 20   # 超えたら exit 1
+```
+
+---
+
 ## ワークフロー例: ゼロからSaaSランディングを作る
 
 1. **ブランディング**

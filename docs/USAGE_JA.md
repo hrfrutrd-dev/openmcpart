@@ -1,6 +1,6 @@
 # MCP対応Agentでの利用ガイド
 
-openmcpartはMCPサーバーです。利用できるTransportや設定形式はクライアントのバージョンにより異なるため、各Agentの最新ドキュメントも確認してください。サーバーには18 tools / 4 resources / 3 promptsがあります。
+openmcpartはMCPサーバーです。利用できるTransportや設定形式はクライアントのバージョンにより異なるため、各Agentの最新ドキュメントも確認してください。サーバーには19 tools / 4 resources / 3 promptsがあります。
 
 ## クライアント設定例
 
@@ -23,7 +23,7 @@ MCP対応クライアントから利用できます。クライアント側のTr
 ```
 Agent (Client) <--MCP--> Server (このMCP)
      |                        |
-     |  tools/list            |  18 tools
+     |  tools/list            |  19 tools
      |  tools/call            |  4 resources
      |  resources/read        |  3 prompts
      |  prompts/get           |
@@ -202,6 +202,10 @@ openmcpart audit ./my-app --format json
 
 # CSSトークン候補を抽出
 openmcpart tokens ./my-app --format json
+
+# AI-tell密度をスコアリング（CIゲートも可。例: 20超で失敗）
+openmcpart slop ./my-app
+openmcpart slop ./my-app --max-score 20 --format json
 ```
 
 監査は指定ディレクトリ内の対応テキストファイルを読むだけで、コード実行、ネットワーク通信、書き込みはしません。CSSの継承、動的な画面、スクリーンリーダー動作などは評価できません。結果をWCAG適合証明として扱わず、実ブラウザ・支援技術でも確認してください。詳しくは[Architecture](./ARCHITECTURE.md)を参照。
@@ -227,6 +231,7 @@ Agentに自然言語で指示すると、関連するツールが候補として
 | 「ブランドからデザイン原則出して」 | `extract_design_principles` |
 | 「ムードボード作って」 | `generate_moodboard_brief` |
 | 「指定したHTML/CSSを静的監査して」 | `audit_project` |
+| 「AIっぽい見た目をスキャンして」 | `scan_ai_tells` |
 | 「既存CSSのデザイントークン候補を抽出して」 | `extract_project_tokens` |
 
 ## ベストプラクティス
