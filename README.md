@@ -11,12 +11,8 @@
 
 対応するTransportやResourcesの範囲はクライアントごとに異なります。
 
-デザイン支援・トークン生成・静的UI監査を、AI Agentが使える18のMCPツールとして提供します。
-Paper & Inkなどの美的方向性は**選択可能なスタイルプリセット**であり、普遍的な品質基準として強制しません。
-
-新しいローカル監査ツール: `audit_project`, `extract_project_tokens`
-
-> Paper & Inkは選択可能な美的方向性のひとつ。紫、角丸、影、グラデーションを一律に禁止せず、ブランドと用途に合わせて選びます。
+デザイン支援・トークン生成・静的UI監査を、18のMCPツールとして提供します。`audit_project` と `extract_project_tokens` がローカルの静的監査とトークン抽出を担当します。
+Paper & Inkなどの美的方向性は**選択可能なスタイルプリセット**であり、紫・角丸・影を一律に禁止する普遍的な品質基準ではありません。
 
 - **Web Demo**: `web/index.html` - スタイルプリセットのデモ
 - **Playground**: `web/playground.html` - ブラウザ内の5つのサンプル体験。全MCPツールの動作はローカルサーバーまたはCLIで確認してください。
@@ -25,7 +21,7 @@ Paper & Inkなどの美的方向性は**選択可能なスタイルプリセッ�
 
 ---
 
-## ✨ 特徴
+## 特徴
 
 - **MCP-compatible**: MCPを使うクライアントから接続可能。対応する機能・Transportはクライアントごとに確認
 - **Flexible**: Paper & Inkなど複数のスタイル方向を提供。好みはブランドと用途に合わせて選択
@@ -36,7 +32,7 @@ Paper & Inkなどの美的方向性は**選択可能なスタイルプリセッ�
 
 ---
 
-## 🎨 スタイルプリセットの例: Paper & Ink
+## スタイルプリセットの例: Paper & Ink
 
 「AIっぽくない」は本プロジェクトの一つの美的方向性です。以下はPaper & Inkプリセットの例であり、すべてのブランドで避けるべきルールではありません。グラデーション、角丸、影などは目的に合えば使えます。
 
@@ -50,47 +46,43 @@ Paper & Inkなどの美的方向性は**選択可能なスタイルプリセッ�
 | Centered hero + blob | 左寄せ、右に大きく余白 |
 | 3-col icon grid | 1列 + 詳細、線で描く |
 | Inter only, no personality | Instrument Serif + Inter Tight |
-| ✨ Magic, Supercharge | 具体的な動詞: 組む、編む、削る |
-| Bouncy scale hover | Opacity 0.85, 150ms |
-| 詰め込み 80px余白 | 160-240px、余白を恐れない |
+| “Magic”“Supercharge” のような大げさな語 | 具体的な動詞: 組む、編む、削る |
+| Bouncy scale hover | 背景色で応える、120ms |
+| 詰め込み 80px余白 | 96-128px、余白を設計する |
 
-**新ツール:**
-- `generate_sophisticated_ui` - AIっぽくないUI仕様生成 (Paper & Ink, Clay & Moss, Editorial Noir, Atelier)
-- `critique_ai_look` - AIっぽいデザインを検出し、洗練された代替案を提示 (Before/After)
-
-詳細: `web/` フォルダのデモサイトがそのままベストプラクティス。
+詳細: `web/` フォルダのデモサイトがスタイルの実例です。
 
 ---
 
-## 🛠️ 提供ツール (18 tools)
+## 提供ツール (18 tools)
 
-### 🎨 Color カラー
+### Color カラー
 | Tool | 説明 |
 |------|------|
 | `generate_color_palette` | ベースカラー/ムードから調和の取れたパレット生成。complementary, analogous, triadic等 |
 | `check_color_contrast` | WCAGコントラスト比と閾値の参考評価 + 色覚多様性シミュレーション |
 | `generate_gradient` | グラデーション生成 (linear/radial/conic) CSS & Tailwind出力 |
 
-### ✍️ Typography タイポグラフィ
+### Typography タイポグラフィ
 | Tool | 説明 |
 |------|------|
 | `suggest_typography_pairing` | 業界・ムード・言語からフォントペアリング提案 (日本語対応) |
 | `generate_type_scale` | タイプスケール生成 (minor_second〜golden_ratio) |
 
-### 📐 Layout レイアウト
+### Layout レイアウト
 | Tool | 説明 |
 |------|------|
 | `suggest_layout` | コンテンツタイプ別レイアウトパターン (SaaS, Dashboard, EC, Blog等) |
 | `generate_spacing_system` | 8ptグリッド準拠スペーシングシステム生成 |
 
-### 🧩 Design Tokens デザインシステム
+### Design Tokens デザインシステム
 | Tool | 説明 |
 |------|------|
 | `generate_design_tokens` | 解決済みHEXカラーを含むデザイントークン生成 (色, タイポ, 余白, 角丸, 影)。CSS / Tailwind / JSON / DTCG-style JSON |
 | `generate_tailwind_config` | 検証済みの色スケールを含むTailwind設定ファイル生成 |
 | `extract_project_tokens` | 明示したローカルプロジェクトからCSS変数、色、フォント、余白、角丸、影を読み取り専用で抽出 |
 
-### ♿ Accessibility & Critique
+### Accessibility & Critique
 | Tool | 説明 |
 |------|------|
 | `check_accessibility` | コントラスト・サイズ候補 + 手動チェックリスト。適合スコアは出さない |
@@ -98,19 +90,19 @@ Paper & Inkなどの美的方向性は**選択可能なスタイルプリセッ�
 | `critique_design` | 説明文の明示的な懸念をキーワード検出し、8原則の手動レビュー項目を提示（画面画像やDOMは解析しません） |
 | `suggest_component_variants` | UIコンポーネントバリエーション (Button, Card, Input等) |
 
-### 🏷️ Branding ブランディング
+### Branding ブランディング
 | Tool | 説明 |
 |------|------|
 | `extract_design_principles` | ブランドキーワードからアーキタイプ・原則・パレット抽出 |
 | `generate_moodboard_brief` | ムードボードブリーフ生成 (minimal, brutalism, glassmorphism, japanese等) |
 
-### ✨ Sophisticated UI — AIっぽくない洗練 (NEW)
+### Sophisticated UI
 | Tool | 説明 |
 |------|------|
 | `generate_sophisticated_ui` | Paper & Ink, Clay & Moss, Editorial Noir, Atelierのスタイル仕様を生成。選んだ美的方向の例として利用 |
 | `critique_ai_look` | 説明文に明示されたスタイルパターンだけをヒューリスティックに検出。美的好みを普遍的な不具合とは扱わない |
 
-### 📚 Resources & Prompts
+### Resources & Prompts
 - `design://tokens/template` - トークンテンプレート
 - `design://guidelines/8pt-grid` - 8ptグリッドガイドライン
 - `design://guidelines/wcag` - WCAGクイックリファレンス
@@ -119,7 +111,7 @@ Paper & Inkなどの美的方向性は**選択可能なスタイルプリセッ�
 
 ---
 
-## 🚀 インストール
+## インストール
 
 ### 1. pipでインストール (推奨)
 
@@ -174,7 +166,7 @@ GitHub Actionsでは、このリポジトリのルート`action.yml`を使えま
 
 ---
 
-## ⚙️ 各Agentでの設定
+## 各Agentでの設定
 
 ### Claude Desktop
 
@@ -253,7 +245,7 @@ MCP_TRANSPORT=stdio openmcpart
 
 ---
 
-## 💡 使用例
+## 使用例
 
 ### Agentへのプロンプト例
 
@@ -301,7 +293,7 @@ MCP_TRANSPORT=stdio openmcpart
 
 ---
 
-## 🏗️ アーキテクチャ
+## アーキテクチャ
 
 現在は **18 tools / 4 resources / 3 prompts**。構成・Transport・監査の制約は[Architecture](https://github.com/hrfrutrd-dev/openmcpart/blob/main/docs/ARCHITECTURE.md)を参照してください。
 
@@ -311,13 +303,13 @@ MCP_TRANSPORT=stdio openmcpart
 
 ---
 
-## 🎯 デザイン原則
+## デザイン原則
 
 8ptグリッド、60-30-10、フォント数の制限などは**出発点となるヒューリスティック**です。ブランドやユーザーの要件に応じて調整してください。コントラスト基準も対象テキストの大きさ・用途に合わせて判定します。静的監査の結果だけでWCAG適合を保証することはありません。
 
 ---
 
-## 🧪 テストとLint
+## テストとLint
 
 ```bash
 pip install -e '.[dev]'
@@ -333,7 +325,7 @@ GitHub Releaseを公開すると `.github/workflows/publish.yml` がPyPIへ配�
 
 ---
 
-## 📖 ドキュメント
+## ドキュメント
 
 - [MCP公式ドキュメント](https://modelcontextprotocol.io)
 - [examples/](https://github.com/hrfrutrd-dev/openmcpart/tree/main/examples) - 設定例と使用例
@@ -343,7 +335,7 @@ GitHub Releaseを公開すると `.github/workflows/publish.yml` がPyPIへ配�
 
 ---
 
-## 🤝 コントリビュート
+## コントリビュート
 
 1. Fork
 2. Feature branch (`git checkout -b feature/amazing`)
@@ -353,20 +345,15 @@ GitHub Releaseを公開すると `.github/workflows/publish.yml` がPyPIへ配�
 
 ---
 
-## 📄 ライセンス
+## ライセンス
 
 MIT License - 詳細は [LICENSE](https://github.com/hrfrutrd-dev/openmcpart/blob/main/LICENSE) を参照
 
 ---
 
-## 🙏 謝辞
+## 謝辞
 
 - [Model Context Protocol](https://modelcontextprotocol.io) - 標準化されたAgent接続
 - [Refactoring UI](https://www.refactoringui.com/) - デザイン原則
 - [WCAG](https://www.w3.org/WAI/standards-guidelines/wcag/) - アクセシビリティ基準
 
----
-
-**Made with ❤️ for MCP-compatible clients and local-first design workflows**
-
-> "Good design is as little design as possible" - Dieter Rams
