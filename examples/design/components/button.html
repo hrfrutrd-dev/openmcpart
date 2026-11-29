@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ボタン — design examples — openmcpart</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fragment+Mono&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500&family=Noto+Sans+JP:wght@400;500&family=Shippori+Mincho:wght@500;600&display=swap">
+  <link rel="stylesheet" href="../../web/css/style.css">
+  <link rel="stylesheet" href="../_example.css">
+</head>
+<body class="grain">
+  <header class="site-header">
+    <div class="container site-header-inner">
+      <a class="brand" href="../index.html">
+        <svg class="brand-mark" viewBox="0 0 16 16" aria-hidden="true">
+          <circle cx="8" cy="8" r="6.6" fill="none" stroke="currentColor" stroke-width="1.4"/>
+          <path d="M8 1.4a6.6 6.6 0 0 1 0 13.2z" fill="currentColor"/>
+        </svg>
+        <span class="brand-name">openmcpart</span>
+        <span class="mono dim">examples</span>
+      </a>
+      <nav class="site-nav" aria-label="Examples">
+        <a href="../index.html">Catalog</a>
+        <a href="../../web/index.html">Site</a>
+        <a href="https://github.com/hrfrutrd-dev/openmcpart" target="_blank" rel="noopener noreferrer">GitHub&nbsp;↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="example-main">
+    <section class="example-intro container">
+      <p class="eyebrow">Component 01 — Button</p>
+      <h1>ボタン</h1>
+      <p class="lede measure">
+        主役は「押せる」であること。装飾で目立たせるのではなく、コントラストと形の差で押しやすさをつくる。
+        hover は 120ms の色変化だけ。scale は使わない。
+      </p>
+    </section>
+
+    <section class="container">
+      <h2 class="sr-only">Before / After の比較</h2>
+      <div class="split">
+        <div class="split-pane split-pane--before">
+          <div class="split-head">
+            <span class="mono">button / generic</span>
+            <span class="verdict">Before</span>
+          </div>
+          <div class="split-stage">
+            <div class="gx-stage" style="display:flex;gap:16px;flex-wrap:wrap;justify-content:center">
+              <button class="gx-btn" type="button">✨ Get Started Free</button>
+              <button class="gx-btn gx-btn--ghost" type="button">Learn more</button>
+            </div>
+          </div>
+          <div class="split-notes">
+            <h3>何が起きていないか</h3>
+            <ul>
+              <li>紫グラデ＋24px角丸＋colored shadow が「デフォルトの丸」を示している</li>
+              <li>✨ はアイコンの代役。読み上げでも情報にならない</li>
+              <li>scale(1.05) の bounce は状態を伝えていない</li>
+              <li>2つのボタンの優先順位が、装飾の同じレベルでしかない</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="split-pane split-pane--after">
+          <div class="split-head">
+            <span class="mono">button / paper-ink</span>
+            <span class="verdict">After</span>
+          </div>
+          <div class="split-stage">
+            <div style="display:flex;gap:16px;flex-wrap:wrap;justify-content:center;align-items:center">
+              <button class="btn btn-primary" type="button">はじめる</button>
+              <button class="btn btn-secondary" type="button">詳しく見る</button>
+              <button class="btn-tertiary" type="button">下線だけの補助</button>
+            </div>
+          </div>
+          <div class="split-notes">
+            <h3>なぜこうしたか</h3>
+            <ul>
+              <li>Primary は ink 面。紙上の黒は最も高いコントラスト（18.3:1）で「押す」が一眼でわかる</li>
+              <li>Secondary は hairline 枠。Primary を隠さず、順位をつくる</li>
+              <li>高さ 44px はタッチターゲット。角0・影なしで、線の設計と一致する</li>
+              <li>hover は背景 <code>#2c2c2c</code> へ 120ms。動きではなく色が応答する</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <dl class="rules">
+        <div class="rules-row">
+          <dt>仕様</dt>
+          <dd><strong>高さ 44px / padding 0 24px / 角 0 / 枠 0.5px / 13px・500 / transition 120ms ease-out</strong> — hover は背景色のみ。scale・shadow・gradient なし。</dd>
+        </div>
+        <div class="rules-row">
+          <dt>優先順位</dt>
+          <dd>1画面に Primary は1つ。Secondary が次、Tertiary（下線）が最後。同じ強さのボタンを並べない。</dd>
+        </div>
+        <div class="rules-row">
+          <dt>例外</dt>
+          <dd>ブランドが丸を要求するなら角丸はスケール（2/4px）で全ボタンに一貫させる。途中で混ぜない。</dd>
+        </div>
+        <div class="rules-row">
+          <dt>検証</dt>
+          <dd><code>openmcpart audit</code> でフォーカスリング、<code>openmcpart slop</code> で bouncy-hover / oversized-radius を確認。</dd>
+        </div>
+      </dl>
+    </section>
+  </main>
+
+  <footer class="container example-footer">
+    <span>examples/design — button</span>
+    <span><a href="../index.html">← Catalog</a> · <a href="card.html">Next: card →</a></span>
+  </footer>
+</body>
+</html>

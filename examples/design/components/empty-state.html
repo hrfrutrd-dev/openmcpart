@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>空状態 — design examples — openmcpart</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fragment+Mono&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500&family=Noto+Sans+JP:wght@400;500&family=Shippori+Mincho:wght@500;600&display=swap">
+  <link rel="stylesheet" href="../../web/css/style.css">
+  <link rel="stylesheet" href="../_example.css">
+</head>
+<body class="grain">
+  <header class="site-header">
+    <div class="container site-header-inner">
+      <a class="brand" href="../index.html">
+        <svg class="brand-mark" viewBox="0 0 16 16" aria-hidden="true">
+          <circle cx="8" cy="8" r="6.6" fill="none" stroke="currentColor" stroke-width="1.4"/>
+          <path d="M8 1.4a6.6 6.6 0 0 1 0 13.2z" fill="currentColor"/>
+        </svg>
+        <span class="brand-name">openmcpart</span>
+        <span class="mono dim">examples</span>
+      </a>
+      <nav class="site-nav" aria-label="Examples">
+        <a href="../index.html">Catalog</a>
+        <a href="../../web/index.html">Site</a>
+        <a href="https://github.com/hrfrutrd-dev/openmcpart" target="_blank" rel="noopener noreferrer">GitHub&nbsp;↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="example-main">
+    <section class="example-intro container">
+      <p class="eyebrow">Component 08 — Empty state</p>
+      <h1>空状態</h1>
+      <p class="lede measure">
+        「まだ何もありません」は、次に何をすれば埋まるかを書く場所。
+        絵文字の巨大アイコンではなく、線画の記号と手順で静かに示す。
+      </p>
+    </section>
+
+    <section class="container">
+      <h2 class="sr-only">Before / After の比較</h2>
+      <div class="split">
+        <div class="split-pane split-pane--before">
+          <div class="split-head">
+            <span class="mono">empty / generic</span>
+            <span class="verdict">Before</span>
+          </div>
+          <div class="split-stage">
+            <div class="gx-stage" style="width:100%;max-width:380px">
+              <div class="gx-empty">
+                <span class="gx-emoji" aria-hidden="true">📭</span>
+                <h3>Nothing here yet!</h3>
+                <p>Your insights will appear here once you get started.</p>
+                <button class="gx-btn" type="button" style="padding:11px 22px;font-size:14px">Create your first insight</button>
+              </div>
+            </div>
+          </div>
+          <div class="split-notes">
+            <h3>何が起きていないか</h3>
+            <ul>
+              <li>📭 が情報の代わり。アイコンが語っていることが何も無い</li>
+              <li>「once you get started」は手順を教えていない</li>
+              <li>点線＋角丸＋ゴースト背景の3重装飾</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="split-pane split-pane--after">
+          <div class="split-head">
+            <span class="mono">empty / paper-ink</span>
+            <span class="verdict">After</span>
+          </div>
+          <div class="split-stage">
+            <div style="width:100%;max-width:420px;border:var(--rule) dashed var(--hairline-2);padding:40px 32px;text-align:center">
+              <svg width="40" height="40" viewBox="0 0 16 16" aria-hidden="true" style="color:var(--ink-3)">
+                <rect x="1.5" y="3" width="13" height="10" fill="none" stroke="currentColor" stroke-width="1.2"/>
+                <path d="M1.5 9h4l1.5 2h2l1.5-2h4" fill="none" stroke="currentColor" stroke-width="1.2"/>
+              </svg>
+              <p class="mono dim" style="margin-top:16px">No findings</p>
+              <h3 style="font-size:16px;margin-top:10px">監査結果はまだ0件です</h3>
+              <p class="text-small" style="margin-top:8px;color:var(--ink-3)">
+                <code style="font-family:var(--font-mono)">openmcpart audit &lt;path&gt;</code> で対象を指定すると、ここに指摘と修正案が並びます。
+              </p>
+              <div style="margin-top:20px">
+                <a class="btn-tertiary" href="../index.html">コマンド一覧を見る</a>
+              </div>
+            </div>
+          </div>
+          <div class="split-notes">
+            <h3>なぜこうしたか</h3>
+            <ul>
+              <li>アイコンは自前 SVG（線1本の箱）。絵文字の読み上げ問題を起こさない</li>
+              <li>空状態に<strong>実際のコマンド</strong>を埋め込む — スクリーンショットでも使い方が分かる</li>
+              <li>点線枠は1つだけ。面の色は足さない</li>
+              <li>CTA は tertiary（下線）。まだ操作する段階でないユーザーを急かさない</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <dl class="rules">
+        <div class="rules-row">
+          <dt>構造</dt>
+          <dd><strong>記号（SVG）→ 現状の事実 → 次の一手（コマンドかリンク）</strong> の3行。感嘆符は使わない。</dd>
+        </div>
+        <div class="rules-row">
+          <dt>アイコン</dt>
+          <dd>絵文字禁止。1.2px stroke の自前 SVG、<code>aria-hidden</code>。意味はテキストが担う。</dd>
+        </div>
+        <div class="rules-row">
+          <dt>密度</dt>
+          <dd>空状態にも数値やコマンドを置ける（例:「0 findings」）。白紙を白紙で終わらせない。</dd>
+        </div>
+        <div class="rules-row">
+          <dt>検証</dt>
+          <dd><code>openmcpart slop</code> が emoji-as-icon を0にすること。</dd>
+        </div>
+      </dl>
+    </section>
+  </main>
+
+  <footer class="container example-footer">
+    <span>examples/design — empty-state</span>
+    <span><a href="badge.html">← Prev: badge</a> · <a href="pricing.html">Next: pricing →</a></span>
+  </footer>
+</body>
+</html>

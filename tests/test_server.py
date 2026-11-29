@@ -33,6 +33,7 @@ def test_tools_registered():
         "generate_moodboard_brief",
         "generate_sophisticated_ui",
         "critique_ai_look",
+        "scan_ai_tells",
         "audit_project",
         "extract_project_tokens",
     ]
@@ -61,7 +62,7 @@ def test_project_audit_tools_require_an_explicit_path():
         return await mcp.list_tools()
 
     tool_schemas = {tool.name: tool.input_schema for tool in asyncio.run(get_tools())}
-    for name in ("audit_project", "extract_project_tokens"):
+    for name in ("audit_project", "extract_project_tokens", "scan_ai_tells"):
         assert "project_path" in tool_schemas[name].get("required", [])
         assert "default" not in tool_schemas[name]["properties"]["project_path"]
 

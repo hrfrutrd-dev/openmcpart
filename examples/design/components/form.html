@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>フォーム — design examples — openmcpart</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fragment+Mono&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500&family=Noto+Sans+JP:wght@400;500&family=Shippori+Mincho:wght@500;600&display=swap">
+  <link rel="stylesheet" href="../../web/css/style.css">
+  <link rel="stylesheet" href="../_example.css">
+</head>
+<body class="grain">
+  <header class="site-header">
+    <div class="container site-header-inner">
+      <a class="brand" href="../index.html">
+        <svg class="brand-mark" viewBox="0 0 16 16" aria-hidden="true">
+          <circle cx="8" cy="8" r="6.6" fill="none" stroke="currentColor" stroke-width="1.4"/>
+          <path d="M8 1.4a6.6 6.6 0 0 1 0 13.2z" fill="currentColor"/>
+        </svg>
+        <span class="brand-name">openmcpart</span>
+        <span class="mono dim">examples</span>
+      </a>
+      <nav class="site-nav" aria-label="Examples">
+        <a href="../index.html">Catalog</a>
+        <a href="../../web/index.html">Site</a>
+        <a href="https://github.com/hrfrutrd-dev/openmcpart" target="_blank" rel="noopener noreferrer">GitHub&nbsp;↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="example-main">
+    <section class="example-intro container">
+      <p class="eyebrow">Component 05 — Form</p>
+      <h1>フォーム</h1>
+      <p class="lede measure">
+        入力欄は「線」と「余白」で成立させる。focus の光り輪ではなく、枠の色が濃くなることで集中を示す。
+        label は programmatic に必ず紐づける。
+      </p>
+    </section>
+
+    <section class="container">
+      <h2 class="sr-only">Before / After の比較</h2>
+      <div class="split">
+        <div class="split-pane split-pane--before">
+          <div class="split-head">
+            <span class="mono">form / generic</span>
+            <span class="verdict">Before</span>
+          </div>
+          <div class="split-stage split-stage--top">
+            <form class="gx-stage" style="width:100%;max-width:360px" action="#" onsubmit="return false">
+              <label class="gx-label" for="gx-email">Email</label>
+              <input class="gx-input" id="gx-email" type="email" placeholder="you@company.com">
+              <label class="gx-label" for="gx-role" style="margin-top:14px">Role</label>
+              <select class="gx-input" id="gx-role">
+                <option>Select a role…</option>
+                <option>Designer</option>
+                <option>Engineer</option>
+              </select>
+              <button class="gx-btn" type="submit" style="width:100%;margin-top:18px">Get Started →</button>
+            </form>
+          </div>
+          <div class="split-notes">
+            <h3>何が起きていないか</h3>
+            <ul>
+              <li>12px 角丸＋inset 影＋focus の紫色グローが「テンプレ入力欄」の印</li>
+              <li>select は矢印が OS の既定で崩れる</li>
+              <li>ボタンの文言が矢印絵文字で始まる</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="split-pane split-pane--after">
+          <div class="split-head">
+            <span class="mono">form / paper-ink</span>
+            <span class="verdict">After</span>
+          </div>
+          <div class="split-stage split-stage--top">
+            <form class="measure" style="width:100%;max-width:380px" action="#" onsubmit="return false">
+              <p class="eyebrow" style="margin-bottom:16px">Request access</p>
+              <div class="field">
+                <label for="pf-email">メールアドレス</label>
+                <input id="pf-email" name="email" type="email" autocomplete="email" placeholder="you@example.com">
+              </div>
+              <div class="field">
+                <label for="pf-role">役割</label>
+                <select id="pf-role" name="role">
+                  <option value="">選択してください</option>
+                  <option value="designer">デザイナー</option>
+                  <option value="engineer">エンジニア</option>
+                </select>
+              </div>
+              <button class="btn btn-primary" type="submit" style="width:100%">送信する</button>
+            </form>
+          </div>
+          <div class="split-notes">
+            <h3>なぜこうしたか</h3>
+            <ul>
+              <li>高さ 44px・角0・inset 影なし。線の太さは罫線と同じ 0.5px 系</li>
+              <li>focus は枠が <code>--ink</code> に。グローで情報を覆わない</li>
+              <li>label は <code>for</code> で input と接続（監査の form-control-label-missing で検証）</li>
+              <li>無選択の初期状態を <code>value=""</code> の placeholder で表現</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <dl class="rules">
+        <div class="rules-row">
+          <dt>仕様</dt>
+          <dd><strong>高さ 44px / 角 0 / 枠 hairline-2 / 背景 paper</strong> — hover 枠 <code>--ink-3</code>、focus 枠 <code>--ink</code>。</dd>
+        </div>
+        <div class="rules-row">
+          <dt>ラベル</dt>
+          <dd>placeholder を label 代わりにしない。<code>&lt;label for&gt;</code> 必須。横並びは fieldset＋legend。</dd>
+        </div>
+        <div class="rules-row">
+          <dt>エラー</dt>
+          <dd>色だけに頼らない。<code>aria-invalid</code> ＋テキストの説明をセットで置く。</dd>
+        </div>
+        <div class="rules-row">
+          <dt>検証</dt>
+          <dd><code>openmcpart audit</code> の form-control-label-missing / text-contrast-low が0であること。</dd>
+        </div>
+      </dl>
+    </section>
+  </main>
+
+  <footer class="container example-footer">
+    <span>examples/design — form</span>
+    <span><a href="hero.html">← Prev: hero</a> · <a href="table.html">Next: table →</a></span>
+  </footer>
+</body>
+</html>

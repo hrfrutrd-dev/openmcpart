@@ -3,335 +3,817 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>openmcpart — デザイン支援MCPとローカルUI監査</title>
-  <meta name="description" content="デザイン提案、デザイントークン、ローカルHTML/CSSの静的監査を提供するオープンソースMCPサーバー。">
+  <title>openmcpart — デザイン支援とローカル監査のMCPサーバー</title>
+  <meta name="description" content="パレット、タイポグラフィ、トークン、アクセシビリティの提案と、ローカルHTML/CSSの読み取り専用監査を提供するMCPサーバー。19ツール / 4リソース / 3プロンプト。">
+  <meta name="theme-color" content="#fdfcfa">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:title" content="openmcpart — デザイン支援とローカル監査のMCPサーバー">
+  <meta property="og:description" content="提案で終わらず、根拠と差分へ。19のMCPツールと、読み取り専用のローカルHTML/CSS監査。">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><circle cx='8' cy='8' r='6.6' fill='none' stroke='%23121212' stroke-width='1.4'/><path d='M8 1.4a6.6 6.6 0 0 1 0 13.2z' fill='%23121212'/></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fragment+Mono&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500&family=Noto+Sans+JP:wght@400;500&family=Shippori+Mincho:wght@500;600&display=swap">
   <link rel="stylesheet" href="./css/style.css">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>◐</text></svg>">
 </head>
 <body class="grain">
-  <!-- Header - Minimal, hairline, no CTA -->
-  <header class="header container">
-    <a href="./index.html" class="logo">openmcpart</a>
-    <nav class="nav" aria-label="Primary">
-      <a href="./index.html" class="active" aria-current="page">Index</a>
-      <a href="./playground.html">Playground</a>
-      <a href="https://github.com/hrfrutrd-dev/openmcpart" target="_blank" rel="noopener noreferrer">GitHub — ↗</a>
-    </nav>
-  </header>
   <a class="skip-link" href="#main-content">本文へスキップ</a>
+
+  <header class="site-header">
+    <div class="container site-header-inner">
+      <a class="brand" href="./index.html">
+        <svg class="brand-mark" viewBox="0 0 16 16" aria-hidden="true">
+          <circle cx="8" cy="8" r="6.6" fill="none" stroke="currentColor" stroke-width="1.4"/>
+          <path d="M8 1.4a6.6 6.6 0 0 1 0 13.2z" fill="currentColor"/>
+        </svg>
+        <span class="brand-name">openmcpart</span>
+      </a>
+      <nav class="site-nav" aria-label="メインナビゲーション">
+        <a href="./index.html" aria-current="page">Index</a>
+        <a href="./playground.html">Playground</a>
+        <a href="https://github.com/hrfrutrd-dev/openmcpart" target="_blank" rel="noopener noreferrer">GitHub&nbsp;↗</a>
+        <span class="version mono mono-lower">v0.3.0</span>
+      </nav>
+    </div>
+  </header>
+
   <main id="main-content">
 
-  <!-- Hero - Asymmetrical, not centered, huge whitespace -->
-  <section class="hero container">
-    <div class="grid-12">
-      <div class="col-7">
-        <p class="mono" style="margin-bottom: 24px; color: var(--ink-faint);">MCP Server / 2026 / Design Tools</p>
-        <h1>紙とインク。<br>0.5pxの線で<br>区切る。</h1>
-        <p class="sub">
-          Paper &amp; Inkは、選べるデザイン方向のひとつ。<br>
-          デザイン提案からローカルHTML/CSSの静的監査まで支援するMCPサーバー。
-        </p>
-        <div class="cta">
-          <a href="./playground.html" class="btn btn-primary">Playgroundの例を試す —</a>
-          <span class="text-small" style="margin-left: 16px;">18 tools / 4 resources / 3 prompts</span>
-        </div>
-      </div>
-      <div class="col-5" style="display: flex; flex-direction: column; justify-content: flex-end;">
-        <div class="text-small" style="border-left: 0.5px solid var(--hairline); padding-left: 24px; margin-left: 32px;">
-          <p class="mono" style="margin-bottom: 12px;">Spec</p>
-          <p>Transport: stdio / sse / streamable-http<br>
-          Deps: mcp + pydantic<br>
-          No external AI API key<br>
-          Local audit: read-only</p>
-          <p style="margin-top: 24px;" class="mono">Style profile</p>
-          <p>Paper &amp; Inkは選択可能な美的方向。ルールは用途とブランドに合わせる。</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Manifesto - Single strong statement, not 3 features -->
-  <section class="manifesto container">
-    <div class="grid-12">
-      <div class="col-8">
-        <blockquote>
-          「提案で終わらず、<br>根拠と差分へ。」
-        </blockquote>
-        <p class="text-small" style="margin-top: 32px; max-width: 480px;">
-          Paper &amp; Inkはopenmcpartの出発点であり、すべてのブランドに強制するルールではない。18のMCPツールによる提案に加え、ローカルHTML/CSSの静的監査では問題候補とソース位置を示す。ファイルは読み取り専用で、結果はブラウザや支援技術でも確認する。
-        </p>
-      </div>
-      <div class="col-4">
-        <p class="mono" style="margin-bottom: 16px;">Principles</p>
-        <ul class="checklist">
-          <li>ユーザーが選んだブランド方向を尊重</li>
-          <li>監査結果に根拠とソース位置を付ける</li>
-          <li>自動チェックと手動確認を分ける</li>
-          <li>ローカル監査は読み取り専用</li>
-          <li>スタイルの好みを普遍的な不具合と呼ばない</li>
-          <li>提案を実装・検証につなげる</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <!-- Tools - Not 3-col grid, but 1-col with detail -->
-  <section class="section container">
-    <div class="grid-12" style="margin-bottom: 48px;">
-      <div class="col-5">
-        <p class="mono" style="color: var(--ink-faint); margin-bottom: 16px;">18 MCP Tools — Highlights</p>
-        <h2>道具は<br>少なく、<br>切れ味を。</h2>
-      </div>
-      <div class="col-7">
-        <p class="text-small" style="max-width: 400px; margin-top: 8px;">
-          18のMCPツール、4つのリソース、3つのプロンプト。ローカルHTML/CSS監査とトークン抽出を追加。コードは実行せず、結果は候補として確認できます。
-        </p>
-      </div>
-    </div>
-
-    <div class="tool-list">
-      <div class="tool-item">
-        <div>
-          <p class="tool-name">01 / Color</p>
-          <h3>generate_color_palette</h3>
-          <p class="text-small">ベースカラーまたはムードから調和の取れたパレット。complementary, analogous, triadic。CSS変数で出力。</p>
-        </div>
-        <div>
-          <div class="palette">
-            <div style="background: #fdfcfa; border-right: 0.5px solid #e8e3dc;"></div>
-            <div style="background: #121212;"></div>
-            <div style="background: #c45a3c;"></div>
-            <div style="background: #e8e3dc;"></div>
-            <div style="background: #f5f3ef;"></div>
+    <!-- Hero ----------------------------------------------------------- -->
+    <section class="hero">
+      <div class="container grid-12">
+        <div class="hero-main col-7">
+          <p class="eyebrow">
+            <svg class="regmark" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1">
+              <circle cx="8" cy="8" r="4.25"/>
+              <path d="M8 1v3.5M8 11.5V15M1 8h3.5M11.5 8H15"/>
+            </svg>
+            MCP Server — Design Tools &amp; Read-only Audit
+          </p>
+          <h1>紙とインク。<br>0.5pxの線で<br>区切る。</h1>
+          <p class="hero-sub">
+            デザイン提案からローカルHTML/CSSの静的監査まで。19のMCPツールを、Claude Desktop・Cursor・VS Codeから。外部AI APIキーは不要です。
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="./playground.html">Playgroundを開く</a>
+            <a class="btn btn-secondary" href="https://github.com/hrfrutrd-dev/openmcpart" target="_blank" rel="noopener noreferrer">ソースを見る</a>
           </div>
-          <p class="mono" style="margin-top: 12px; font-size: 10px;">Paper #fdfcfa / Ink #121212 / Terracotta #c45a3c — No purple</p>
+          <dl class="hero-stats">
+            <div>
+              <dt>Tools</dt>
+              <dd>19</dd>
+            </div>
+            <div>
+              <dt>Resources</dt>
+              <dd>4</dd>
+            </div>
+            <div>
+              <dt>Prompts</dt>
+              <dd>3</dd>
+            </div>
+            <div>
+              <dt>Network in audit</dt>
+              <dd>0</dd>
+            </div>
+          </dl>
         </div>
-      </div>
 
-      <div class="tool-item">
-        <div>
-          <p class="tool-name">02 / Color</p>
-          <h3>check_color_contrast</h3>
-          <p class="text-small">WCAG AA/AAA判定 + 色覚多様性シミュレーション。アクセシビリティは洗練の条件。</p>
-        </div>
-        <div>
-          <p class="mono" style="font-size: 11px; line-height: 1.6;">
-            #ffffff on #121212 → 19.2:1 AAA Pass<br>
-            #fdfcfa on #c45a3c → 4.8:1 AA Pass<br>
-            Deutera / Protano / Tritano simulation included
+        <aside class="hero-side col-5" aria-label="仕様">
+          <div class="proof-sheet">
+            <span class="crop crop-tl" aria-hidden="true"></span>
+            <span class="crop crop-tr" aria-hidden="true"></span>
+            <span class="crop crop-bl" aria-hidden="true"></span>
+            <span class="crop crop-br" aria-hidden="true"></span>
+            <p class="proof-sheet-title mono">
+              <span>Proof Sheet</span>
+              <span>v0.3.0</span>
+            </p>
+            <dl class="proof-rows">
+              <div class="proof-row">
+                <dt>Transport</dt>
+                <dd>stdio / sse / streamable-http</dd>
+              </div>
+              <div class="proof-row">
+                <dt>Runtime</dt>
+                <dd>mcp + pydantic。計算はすべてローカル。</dd>
+              </div>
+              <div class="proof-row">
+                <dt>AI API key</dt>
+                <dd>不要。監査はコードを実行しない。</dd>
+              </div>
+              <div class="proof-row">
+                <dt>Audit</dt>
+                <dd>読み取り専用 — 実行なし、通信なし、書き込みなし。</dd>
+              </div>
+              <div class="proof-row">
+                <dt>License</dt>
+                <dd>MIT / Python 3.10+</dd>
+              </div>
+            </dl>
+            <div class="ink-bar">
+              <div>
+                <div class="ink-bar-chip" style="background:#fdfcfa"></div>
+                <span class="ink-bar-label">#fdfcfa<br>paper</span>
+              </div>
+              <div>
+                <div class="ink-bar-chip" style="background:#121212"></div>
+                <span class="ink-bar-label">#121212<br>ink</span>
+              </div>
+              <div>
+                <div class="ink-bar-chip" style="background:#c45a3c"></div>
+                <span class="ink-bar-label">#c45a3c<br>accent</span>
+              </div>
+              <div>
+                <div class="ink-bar-chip" style="background:#e3ded6"></div>
+                <span class="ink-bar-label">#e3ded6<br>line</span>
+              </div>
+              <div>
+                <div class="ink-bar-chip" style="background:#5a6b5d"></div>
+                <span class="ink-bar-label">#5a6b5d<br>moss</span>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Manifesto ------------------------------------------------------ -->
+    <section class="band" aria-labelledby="manifesto-title">
+      <div class="container grid-12">
+        <div class="col-8">
+          <p class="eyebrow">
+            <svg class="regmark" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1">
+              <circle cx="8" cy="8" r="4.25"/>
+              <path d="M8 1v3.5M8 11.5V15M1 8h3.5M11.5 8H15"/>
+            </svg>
+            Position
+          </p>
+          <blockquote class="manifesto-quote" id="manifesto-title">
+            提案で終わらず、<br>根拠と差分へ。
+          </blockquote>
+          <p class="manifesto-note text-small">
+            監査はファイル名と行番号を添えて指摘し、トークンはそのまま貼れる形で返します。スタイルの好みと、普遍的な欠陥は分けて扱う。Paper &amp; Inkは選択肢のひとつであり、すべてのブランドに課すルールではありません。
           </p>
         </div>
+        <div class="col-4">
+          <p class="mono principles-caption">Principles</p>
+          <ol class="principles">
+            <li><span class="num">01</span><span>選んだブランド方向を尊重する</span></li>
+            <li><span class="num">02</span><span>監査結果に根拠とソース位置を添える</span></li>
+            <li><span class="num">03</span><span>自動チェックと手動確認を分ける</span></li>
+            <li><span class="num">04</span><span>ローカル監査は読み取り専用</span></li>
+            <li><span class="num">05</span><span>好みを普遍的な不具合と呼ばない</span></li>
+            <li><span class="num">06</span><span>提案を実装と検証へつなぐ</span></li>
+          </ol>
+        </div>
       </div>
+    </section>
 
-      <div class="tool-item">
-        <div>
-          <p class="tool-name">03 / Typography</p>
-          <h3>suggest_typography_pairing</h3>
-          <p class="text-small">日本語対応。Instrument Serif + Inter Tight。セリフで脱AI。Google Fonts URL付き。</p>
-        </div>
-        <div>
-          <p style="font-family: var(--font-serif); font-size: 28px; line-height: 1;">Instrument Serif</p>
-          <p style="font-family: var(--font-sans); font-size: 14px; margin-top: 8px; color: var(--ink-light);">Inter Tight — 見出しはセリフ、本文はサンセリフ。ウェイトは400と500だけ。</p>
-        </div>
-      </div>
-
-      <div class="tool-item">
-        <div>
-          <p class="tool-name">04 / Layout</p>
-          <h3>suggest_layout</h3>
-          <p class="text-small">SaaS, Dashboard, Blog等。12colだが非対称に。セクション間160px。8pt grid。</p>
-        </div>
-        <div>
-          <div style="display: grid; grid-template-columns: 5fr 7fr; gap: 8px; height: 64px;">
-            <div style="background: var(--ink);"></div>
-            <div style="border: 0.5px solid var(--hairline);"></div>
+    <!-- Tool index ----------------------------------------------------- -->
+    <section class="section" id="tools" aria-labelledby="tools-title">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-head-main">
+            <p class="eyebrow">
+              <svg class="regmark" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1">
+                <circle cx="8" cy="8" r="4.25"/>
+                <path d="M8 1v3.5M8 11.5V15M1 8h3.5M11.5 8H15"/>
+              </svg>
+              Tool Index — 19 Tools / 4 Resources / 3 Prompts
+            </p>
+            <h2 id="tools-title">19の道具を、<br>並べて見る。</h2>
           </div>
-          <p class="mono" style="margin-top: 8px; font-size: 10px;">Left 5col content / Right 7col whitespace — Asymmetrical</p>
+          <div class="section-head-side">
+            <p class="lede">呼び出し名と用途だけの索引です。その下の証拠欄に、代表的な5本の出力をそのまま載せています。</p>
+          </div>
         </div>
-      </div>
 
-      <div class="tool-item">
-        <div>
-          <p class="tool-name">05 / Tokens</p>
-          <h3>generate_design_tokens</h3>
-          <p class="text-small">色・タイポグラフィ・余白・角丸などの基本トークンを生成。CSS変数、Tailwind config、JSON、DTCG-style JSONを出力。Figmaプラグインとの互換性は利用先で確認してください。</p>
+        <div class="tool-groups">
+          <p class="tool-group-label mono"><span>Color</span><span class="count">01–03</span></p>
+          <div class="tool-row">
+            <span class="tool-num">01</span>
+            <span class="tool-name">generate_color_palette</span>
+            <span class="tool-desc">ベースカラーとムードから調和の取れたパレット。harmony指定、CSS変数で出力。</span>
+          </div>
+          <div class="tool-row">
+            <span class="tool-num">02</span>
+            <span class="tool-name">check_color_contrast</span>
+            <span class="tool-desc">WCAG AA/AAAの判定と、色覚多様性のシミュレーション。</span>
+          </div>
+          <div class="tool-row">
+            <span class="tool-num">03</span>
+            <span class="tool-name">generate_gradient</span>
+            <span class="tool-desc">linear / radial / conic。CSSとTailwindで出力。</span>
+          </div>
+
+          <p class="tool-group-label mono"><span>Typography</span><span class="count">04–05</span></p>
+          <div class="tool-row">
+            <span class="tool-num">04</span>
+            <span class="tool-name">suggest_typography_pairing</span>
+            <span class="tool-desc">業界・ムード・言語からフォントペアリング。日本語の組み方まで含めて提案。</span>
+          </div>
+          <div class="tool-row">
+            <span class="tool-num">05</span>
+            <span class="tool-name">generate_type_scale</span>
+            <span class="tool-desc">minor secondからgolden ratioまで、律動の選択肢を提示。</span>
+          </div>
+
+          <p class="tool-group-label mono"><span>Layout</span><span class="count">06–07</span></p>
+          <div class="tool-row">
+            <span class="tool-num">06</span>
+            <span class="tool-name">suggest_layout</span>
+            <span class="tool-desc">SaaS / Dashboard / EC / Blogなど、用途ごとの骨格。モバイル指定にも対応。</span>
+          </div>
+          <div class="tool-row">
+            <span class="tool-num">07</span>
+            <span class="tool-name">generate_spacing_system</span>
+            <span class="tool-desc">8ptグリッドに沿った余白のルールを体系として出力。</span>
+          </div>
+
+          <p class="tool-group-label mono"><span>Design Tokens</span><span class="count">08–10</span></p>
+          <div class="tool-row">
+            <span class="tool-num">08</span>
+            <span class="tool-name">generate_design_tokens</span>
+            <span class="tool-desc">色・タイポ・余白・角丸・影を、CSS / Tailwind / JSON / DTCG形式で。</span>
+          </div>
+          <div class="tool-row">
+            <span class="tool-num">09</span>
+            <span class="tool-name">generate_tailwind_config</span>
+            <span class="tool-desc">検証済みのカラースケールを含む設定ファイルを生成。</span>
+          </div>
+          <div class="tool-row">
+            <span class="tool-num">10</span>
+            <span class="tool-name">extract_project_tokens</span>
+            <span class="tool-desc">手元のCSSから、トークン候補を読み取り専用で抽出。</span>
+          </div>
+
+          <p class="tool-group-label mono"><span>Accessibility &amp; Review</span><span class="count">11–14</span></p>
+          <div class="tool-row">
+            <span class="tool-num">11</span>
+            <span class="tool-name">check_accessibility</span>
+            <span class="tool-desc">コントラストとサイズの候補、手動確認リスト。適合スコアは出さない。</span>
+          </div>
+          <div class="tool-row">
+            <span class="tool-num">12</span>
+            <span class="tool-name">critique_design</span>
+            <span class="tool-desc">説明文の懸念を拾い、8原則のレビュー項目に整理して返す。</span>
+          </div>
+          <div class="tool-row">
+            <span class="tool-num">13</span>
+            <span class="tool-name">suggest_component_variants</span>
+            <span class="tool-desc">ボタン、カード、入力欄などのバリエーションを並べる。</span>
+          </div>
+          <div class="tool-row">
+            <span class="tool-num">14</span>
+            <span class="tool-name">audit_project</span>
+            <span class="tool-desc">ローカルHTML/CSSの静的監査。根拠とソース位置を添えて返す。</span>
+          </div>
+
+          <p class="tool-group-label mono"><span>Branding</span><span class="count">15–16</span></p>
+          <div class="tool-row">
+            <span class="tool-num">15</span>
+            <span class="tool-name">extract_design_principles</span>
+            <span class="tool-desc">ブランドキーワードからアーキタイプ、原則、パレットを抽出。</span>
+          </div>
+          <div class="tool-row">
+            <span class="tool-num">16</span>
+            <span class="tool-name">generate_moodboard_brief</span>
+            <span class="tool-desc">minimal / brutalism / japaneseなど、方向性の定義を短く。</span>
+          </div>
+
+          <p class="tool-group-label mono"><span>Style Direction</span><span class="count">17–19</span></p>
+          <div class="tool-row">
+            <span class="tool-num">17</span>
+            <span class="tool-name">generate_sophisticated_ui</span>
+            <span class="tool-desc">4つの美的方向の仕様を生成。選択肢として提示し、強制しない。</span>
+          </div>
+          <div class="tool-row">
+            <span class="tool-num">18</span>
+            <span class="tool-name">critique_ai_look</span>
+            <span class="tool-desc">説明文のスタイルパターンを検出。好みを不具合とは呼ばない。</span>
+          </div>
+          <div class="tool-row">
+            <span class="tool-num">19</span>
+            <span class="tool-name">scan_ai_tells</span>
+            <span class="tool-desc">CSS/HTMLから視覚的なAI-tellを列挙し、密度スコアを返す。</span>
+          </div>
         </div>
-        <div>
-          <div class="code" style="padding: 16px; font-size: 11px;">:root {
+
+        <!-- Proofs: five featured outputs ------------------------------ -->
+        <div class="proofs" id="proofs">
+          <p class="eyebrow">
+            <svg class="regmark" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1">
+              <circle cx="8" cy="8" r="4.25"/>
+              <path d="M8 1v3.5M8 11.5V15M1 8h3.5M11.5 8H15"/>
+            </svg>
+            Proofs — Representative Output
+          </p>
+
+          <article class="proof">
+            <div class="proof-head">
+              <span class="proof-index">Proof 01</span>
+              <h3 class="proof-name">generate_color_palette</h3>
+              <p class="text-small">ベースから調和を組み立てる。このサイトの紙とインクも、このツールの出力例です。</p>
+              <div class="proof-tags">
+                <span class="tag">Color</span>
+                <span class="tag">CSS vars</span>
+              </div>
+            </div>
+            <div class="proof-body">
+              <div class="swatches">
+                <div>
+                  <div class="swatch-chip" style="background:#fdfcfa"></div>
+                  <span class="swatch-label">#fdfcfa<br><span class="swatch-name">paper</span></span>
+                </div>
+                <div>
+                  <div class="swatch-chip" style="background:#121212"></div>
+                  <span class="swatch-label">#121212<br><span class="swatch-name">ink</span></span>
+                </div>
+                <div>
+                  <div class="swatch-chip" style="background:#c45a3c"></div>
+                  <span class="swatch-label">#c45a3c<br><span class="swatch-name">accent</span></span>
+                </div>
+                <div>
+                  <div class="swatch-chip" style="background:#e3ded6"></div>
+                  <span class="swatch-label">#e3ded6<br><span class="swatch-name">line</span></span>
+                </div>
+                <div>
+                  <div class="swatch-chip" style="background:#5a6b5d"></div>
+                  <span class="swatch-label">#5a6b5d<br><span class="swatch-name">moss</span></span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="proof">
+            <div class="proof-head">
+              <span class="proof-index">Proof 02</span>
+              <h3 class="proof-name">check_color_contrast</h3>
+              <p class="text-small">数値と判定を並べて返す。このページの文字色も、この基準で選んでいます。</p>
+              <div class="proof-tags">
+                <span class="tag">WCAG</span>
+                <span class="tag">AA / AAA</span>
+              </div>
+            </div>
+            <div class="proof-body">
+              <div class="readout">
+                <div class="readout-row">
+                  <span>#fdfcfa on #121212</span>
+                  <span class="ratio">18.27:1</span>
+                  <span class="chip chip-pass">AAA</span>
+                </div>
+                <div class="readout-row">
+                  <span>#57544e on #fdfcfa</span>
+                  <span class="ratio">7.35:1</span>
+                  <span class="chip chip-pass">AAA</span>
+                </div>
+                <div class="readout-row">
+                  <span>#fdfcfa on #a34a32</span>
+                  <span class="ratio">5.70:1</span>
+                  <span class="chip chip-pass">AA</span>
+                </div>
+                <div class="readout-row">
+                  <span>#716d64 on #f5f3ef</span>
+                  <span class="ratio">4.65:1</span>
+                  <span class="chip chip-pass">AA</span>
+                </div>
+              </div>
+              <p class="readout-note mono mono-lower">WCAG 2.2 — AA 4.5:1 / AAA 7:1 · 色覚多様性シミュレーション付き</p>
+            </div>
+          </article>
+
+          <article class="proof">
+            <div class="proof-head">
+              <span class="proof-index">Proof 03</span>
+              <h3 class="proof-name">suggest_typography_pairing</h3>
+              <p class="text-small">セリフの見出しに、日本語は明朝を継がせる。ウェイトは400と500だけ。</p>
+              <div class="proof-tags">
+                <span class="tag">Type</span>
+                <span class="tag">Ja</span>
+              </div>
+            </div>
+            <div class="proof-body">
+              <p class="specimen-display">Instrument Serif</p>
+              <p class="specimen-jp">紙とインクの明朝で、見出す。</p>
+              <p class="specimen-body text-small">
+                Inter Tight と Noto Sans JP が本文。行間1.75、字間は詰めすぎない。日本語は欧文より少し大きめに組む。
+              </p>
+              <p class="specimen-meta mono mono-lower">
+                Instrument Serif · Shippori Mincho / Inter Tight · Noto Sans JP / Fragment Mono<br>
+                Weight 400, 500 only — no bold
+              </p>
+            </div>
+          </article>
+
+          <article class="proof">
+            <div class="proof-head">
+              <span class="proof-index">Proof 04</span>
+              <h3 class="proof-name">suggest_layout</h3>
+              <p class="text-small">12カラムを均等に割らない。左に内容、右に余白という選択を明示する。</p>
+              <div class="proof-tags">
+                <span class="tag">Layout</span>
+                <span class="tag">8pt</span>
+              </div>
+            </div>
+            <div class="proof-body">
+              <div class="wireframe" role="img" aria-label="左5カラムに内容、右7カラムに余白を取る非対称レイアウトの図">
+                <div class="wf-block wf-ink">5 col — content</div>
+                <div class="wf-block wf-line">7 col — whitespace</div>
+              </div>
+              <p class="wireframe-note mono mono-lower">
+                Section gap 96–128px · base unit 8px · asymmetric on purpose
+              </p>
+            </div>
+          </article>
+
+          <article class="proof">
+            <div class="proof-head">
+              <span class="proof-index">Proof 05</span>
+              <h3 class="proof-name">generate_design_tokens</h3>
+              <p class="text-small">そのまま貼れる形で返す。CSSのほか、Tailwind / JSON / DTCG形式も選べる。</p>
+              <div class="proof-tags">
+                <span class="tag">Tokens</span>
+                <span class="tag">DTCG</span>
+              </div>
+            </div>
+            <div class="proof-body">
+              <figure class="panel">
+                <figcaption class="panel-head">
+                  <span class="panel-title">tokens.css</span>
+                </figcaption>
+                <pre class="panel-body"><code>:root {
   --paper: #fdfcfa;
   --ink: #121212;
-  --hairline: 0.5px solid #e8e3dc;
-  --radius: 0px;
-}</div>
+  --hairline: #e3ded6;
+  --accent: #c45a3c;
+  --radius: 0;
+  --space-6: 24px;
+}</code></pre>
+              </figure>
+            </div>
+          </article>
         </div>
       </div>
+    </section>
 
-      <div class="tool-item">
-        <div>
-          <p class="tool-name">06 / Sophisticated</p>
-          <h3>generate_sophisticated_ui</h3>
-          <p class="text-small"><span style="background: var(--ink); color: var(--paper); padding: 2px 6px; font-size: 10px;">NEW</span> AIっぽくないUI仕様生成。紫グラデ、24px角丸、影を避ける具体的なCSSを出力。</p>
+    <!-- Style profiles ------------------------------------------------- -->
+    <section class="section rule-top" id="profiles" aria-labelledby="profiles-title">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-head-main">
+            <p class="eyebrow">
+              <svg class="regmark" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1">
+                <circle cx="8" cy="8" r="4.25"/>
+                <path d="M8 1v3.5M8 11.5V15M1 8h3.5M11.5 8H15"/>
+              </svg>
+              Style Profiles — Optional
+            </p>
+            <h2 id="profiles-title">4つの方向。<br>強制はしない。</h2>
+          </div>
+          <div class="section-head-side">
+            <p class="lede">スタイルは選択肢です。ブランドに合うものを選び、合わなければ捨てていい。用途とブランドに合わせてルールは変える。</p>
+          </div>
         </div>
-        <div>
-          <p class="mono" style="font-size: 11px; line-height: 1.6;">
-            Avoid: purple gradient, 24px radius, shadow-lg, ✨<br>
-            Instead: paper #fdfcfa, 0px radius, hairline, serif, 160px whitespace
-          </p>
-        </div>
-      </div>
 
-      <div class="tool-item">
-        <div>
-          <p class="tool-name">07 / Style profile</p>
-          <h3>critique_ai_look</h3>
-          <p class="text-small">説明文に書かれたパターンだけをヒューリスティックに検出。美的好みは不具合と決めつけない。</p>
-        </div>
-        <div>
-          <p class="text-small">指摘なしは「問題なし」の証明ではありません。ブランドに合うなら、そのまま選べます。</p>
-        </div>
-      </div>
+        <div class="profile-rows">
+          <div class="profile-row">
+            <div>
+              <p class="profile-name">Paper &amp; Ink</p>
+              <span class="profile-key">paper_ink</span>
+            </div>
+            <div class="profile-strip" aria-hidden="true">
+              <span style="background:#fdfcfa"></span>
+              <span style="background:#f5f3ef"></span>
+              <span style="background:#e3ded6"></span>
+              <span style="background:#121212"></span>
+              <span style="background:#57544e"></span>
+              <span style="background:#c45a3c"></span>
+            </div>
+            <p class="profile-usage">紙とインク。60% paper、30% ink、10% accent。区切りは影ではなく線で。</p>
+          </div>
 
-      <div class="tool-item">
-        <div>
-          <p class="tool-name">08 / Project audit</p>
-          <h3>audit_project</h3>
-          <p class="text-small">指定したローカルHTML/CSSを読み取り専用で確認。alt、フォームラベル、見出し、静的コントラストなどの候補をソース位置付きで返す。</p>
-        </div>
-        <div>
-          <div class="code" style="padding: 16px; font-size: 11px;">openmcpart audit ./my-app --fail-on high</div>
-          <p class="mono" style="margin-top: 8px; font-size: 10px;">No code execution / No network / No writes</p>
-        </div>
-      </div>
+          <div class="profile-row">
+            <div>
+              <p class="profile-name">Clay &amp; Moss</p>
+              <span class="profile-key">clay_moss</span>
+            </div>
+            <div class="profile-strip" aria-hidden="true">
+              <span style="background:#faf8f5"></span>
+              <span style="background:#e8e0d5"></span>
+              <span style="background:#c4a484"></span>
+              <span style="background:#8b7355"></span>
+              <span style="background:#5a6b5d"></span>
+              <span style="background:#1a1a18"></span>
+            </div>
+            <p class="profile-usage">土と苔。工芸、和ブランド、建築に。彩度を落とし、質感で語る。</p>
+          </div>
 
-      <div class="tool-item">
-        <div>
-          <p class="tool-name">09 / Design tokens</p>
-          <h3>extract_project_tokens</h3>
-          <p class="text-small">CSS変数、色、フォント、余白、角丸、影の候補を読み取り専用で抽出。JSONまたはMarkdownで利用。</p>
-        </div>
-        <div>
-          <p class="mono" style="font-size: 11px;">openmcpart tokens ./my-app --format json</p>
-        </div>
-      </div>
-    </div>
+          <div class="profile-row">
+            <div>
+              <p class="profile-name">Editorial Noir</p>
+              <span class="profile-key">editorial</span>
+            </div>
+            <div class="profile-strip" aria-hidden="true">
+              <span style="background:#ffffff"></span>
+              <span style="background:#f5f5f3"></span>
+              <span style="background:#d4d4d0"></span>
+              <span style="background:#6b6b68"></span>
+              <span style="background:#0a0a0a"></span>
+              <span style="background:#ff3b30"></span>
+            </div>
+            <p class="profile-usage">モノクロに、vividは1色だけ。情報設計で勝負する。</p>
+          </div>
 
-    <div style="margin-top: 48px; display: flex; gap: 16px;">
-      <a href="./playground.html" class="btn btn-primary">Playgroundの例を試す —</a>
-      <a href="https://github.com/hrfrutrd-dev/openmcpart" class="btn btn-secondary">全18ツールと設定 —</a>
-    </div>
-  </section>
-
-  <!-- Example - Show non-AI UI code -->
-  <section class="section container hairline-top" style="background: var(--paper-dark); margin: 0; max-width: none; padding: 96px 48px;">
-    <div class="container" style="padding: 0;">
-      <div class="grid-12">
-        <div class="col-5">
-          <p class="mono" style="margin-bottom: 16px;">Code Example — Non-AI Button</p>
-          <h2 style="font-size: 32px;">影も、<br>丸みも、<br>いらない。</h2>
-          <p class="text-small" style="margin-top: 24px; max-width: 320px;">
-            AIは「目立たせる = 影 + グラデ + 丸み」と学習した。洗練は逆。紙とインク、0.5pxの線、0pxの角。hoverはopacity 0.85だけ。scaleはしない。
-          </p>
+          <div class="profile-row">
+            <div>
+              <p class="profile-name">Atelier</p>
+              <span class="profile-key">atelier</span>
+            </div>
+            <div class="profile-strip" aria-hidden="true">
+              <span style="background:#f0ede8"></span>
+              <span style="background:#e8e2d9"></span>
+              <span style="background:#ffffff"></span>
+              <span style="background:#a0522d"></span>
+              <span style="background:#2b2b2b"></span>
+            </div>
+            <p class="profile-usage">手作業と素材感。罫線は手描き風ではなく、正確なhairlineのまま。</p>
+          </div>
         </div>
-        <div class="col-7">
-          <div class="code" style="background: var(--paper);">/* AIっぽいボタン - 避ける */
-.button-ai {
+
+        <div class="compare">
+          <figure class="panel">
+            <figcaption class="panel-head">
+              <span class="panel-title compare-label"><span class="dot" aria-hidden="true"></span>generic — 出力に含めない</span>
+            </figcaption>
+            <pre class="panel-body"><code>.button-generic {
   background: linear-gradient(135deg, #8b5cf6, #3b82f6);
   border-radius: 24px;
-  box-shadow: 0 8px 32px rgba(139, 92, 246, 0.3);
-  transform: scale(1);
-  transition: all 0.3s bounce;
+  box-shadow: 0 8px 32px rgba(139, 92, 246, .3);
 }
-.button-ai:hover { transform: scale(1.05); }
-
-/* 洗練されたボタン - こちら */
-.button-refined {
+.button-generic:hover {
+  transform: scale(1.05);
+}</code></pre>
+          </figure>
+          <figure class="panel">
+            <figcaption class="panel-head">
+              <span class="panel-title compare-label compare-good"><span class="dot" aria-hidden="true"></span>paper-ink — 出力例</span>
+            </figcaption>
+            <pre class="panel-body"><code>.button-refined {
   background: #121212;
   color: #fdfcfa;
   border: 0.5px solid #121212;
-  border-radius: 0px;
+  border-radius: 0;
   height: 44px;
-  padding: 0 24px;
-  font-size: 13px;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  transition: opacity 150ms ease-out;
+  transition: background-color 120ms ease-out;
 }
-.button-refined:hover { opacity: 0.85; }</div>
-          
-          <div style="margin-top: 24px; display: flex; gap: 12px;">
-            <button class="btn btn-primary">Primary — 44px / 0px / No Shadow</button>
-            <button class="btn btn-secondary">Secondary — Hairline</button>
-          </div>
-          <p class="mono" style="margin-top: 16px; font-size: 10px;">Height 44px / Radius 0 / Border 0.5px / Transition 150ms / No scale</p>
+.button-refined:hover {
+  background: #2c2c2c;
+}</code></pre>
+          </figure>
+        </div>
+        <div class="preview-actions">
+          <button class="btn btn-primary" type="button">Primary — 44px / radius 0</button>
+          <button class="btn btn-secondary" type="button">Secondary — hairline</button>
+          <span class="mono mono-lower dim">no shadow · no scale · 120ms</span>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- Setup - Minimal -->
-  <section class="section container">
-    <div class="grid-12">
-      <div class="col-5">
-        <h2>1分で<br>セットアップ</h2>
-        <p class="text-small" style="margin-top: 16px; max-width: 320px;">
-          stdio設定例を掲載。利用するMCPクライアントの対応Transportを確認してください。外部AI APIキーは不要。
-        </p>
+    <!-- Audit ---------------------------------------------------------- -->
+    <section class="section rule-top" id="audit" aria-labelledby="audit-title">
+      <div class="container grid-12">
+        <div class="col-5">
+          <p class="eyebrow">
+            <svg class="regmark" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1">
+              <circle cx="8" cy="8" r="4.25"/>
+              <path d="M8 1v3.5M8 11.5V15M1 8h3.5M11.5 8H15"/>
+            </svg>
+            Local Audit — Read-only
+          </p>
+          <h2 id="audit-title">根拠と行番号を、<br>添えて。</h2>
+          <p class="lede">
+            <code>audit_project</code> とCLIは、指定したフォルダを静的に読みます。指摘には出典と修正の目安が付き、限界も明記されます。
+          </p>
+          <ul class="guarantees">
+            <li><span class="mark" aria-hidden="true">✓</span><span><strong>読み取り専用</strong> — 対象ファイルを読むだけ。実行も書き込みもしない。</span></li>
+            <li><span class="mark" aria-hidden="true">✓</span><span><strong>通信なし</strong> — 監査にネットワークは使いません。外部AI APIキーも不要。</span></li>
+            <li><span class="mark" aria-hidden="true">✓</span><span><strong>出典つき</strong> — ファイル名と行番号、根拠と修正の目安を添える。</span></li>
+            <li><span class="mark" aria-hidden="true">✓</span><span><strong>限界を明記</strong> — 静的ヒューリスティックであり、WCAG適合の証明にはならない。</span></li>
+          </ul>
+          <p class="cli-line">
+            <span><span class="prompt" aria-hidden="true">$ </span>openmcpart audit ./my-app --fail-on high</span>
+          </p>
+        </div>
+
+        <div class="col-7">
+          <figure class="panel">
+            <figcaption class="panel-head">
+              <span class="panel-title">stdout — openmcpart audit ./my-app --format markdown</span>
+            </figcaption>
+            <pre class="panel-body"><code># openmcpart audit — ./my-app
+
+Scanned 42 source files; found 2 potential issue(s).
+
+&gt; Static, read-only heuristics. Confirm findings in a browser and with assistive technology; this is not a WCAG conformance certificate.
+
+## Findings
+
+### [HIGH] form-control-label-missing
+
+inputにプログラムから判定できるラベルが見つかりません。
+
+- **Source:** `contact.html:17`
+- **Confidence:** medium
+- **Fix:** label要素を関連付けるか、aria-label / aria-labelledbyで目的を説明してください。placeholderだけをラベルの代わりにしないでください。
+- **Reference:** WCAG 1.3.1, 3.3.2, 4.1.2
+
+### [MEDIUM] text-contrast-low
+
+このCSSルールの文字色と背景色のコントラストは2.24:1です（目安: 4.5:1以上）。
+
+- **Source:** `styles/theme.css:88`
+- **Confidence:** medium
+- **Fix:** 実際の重なり・継承・透明度をブラウザで確認したうえで、文字色または背景色を調整してください。
+- **Reference:** WCAG 1.4.3
+- **Evidence:** `.muted: color #a8a5a0; background #fdfcfa`
+
+## Design tokens discovered
+
+- CSS custom properties: 36 returned of 36
+- Color tokens: 11 returned of 11
+- Repeated color values: 6
+- Font-family declarations: 3</code></pre>
+          </figure>
+          <p class="mono mono-lower dim mt-4">
+            これは出力の体裁例です。指摘内容は対象プロジェクトによって変わります。
+          </p>
+        </div>
       </div>
-      <div class="col-7">
-        <div class="code">{
+    </section>
+
+    <!-- Setup ---------------------------------------------------------- -->
+    <section class="section rule-top" id="setup" aria-labelledby="setup-title">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-head-main">
+            <p class="eyebrow">
+              <svg class="regmark" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1">
+                <circle cx="8" cy="8" r="4.25"/>
+                <path d="M8 1v3.5M8 11.5V15M1 8h3.5M11.5 8H15"/>
+              </svg>
+              Setup — 1 Minute
+            </p>
+            <h2 id="setup-title">1分で、<br>セットアップ。</h2>
+          </div>
+          <div class="section-head-side">
+            <p class="lede">対応するTransportと設定形式はクライアントごとに異なります。利用するクライアントの最新ドキュメントも確認してください。</p>
+          </div>
+        </div>
+
+        <div class="tabs" data-tabs>
+          <div class="tab-list" role="tablist" aria-label="クライアント別の設定例">
+            <button class="tab" role="tab" id="tab-claude" type="button" aria-selected="true" aria-controls="panel-claude" data-tab>Claude Desktop</button>
+            <button class="tab" role="tab" id="tab-cursor" type="button" aria-selected="false" aria-controls="panel-cursor" data-tab tabindex="-1">Cursor</button>
+            <button class="tab" role="tab" id="tab-vscode" type="button" aria-selected="false" aria-controls="panel-vscode" data-tab tabindex="-1">VS Code</button>
+          </div>
+
+          <div class="tab-panel" role="tabpanel" id="panel-claude" aria-labelledby="tab-claude" data-panel>
+            <figure class="panel">
+              <figcaption class="panel-head">
+                <span class="panel-title">~/Library/Application Support/Claude/claude_desktop_config.json</span>
+                <button class="copy-btn" type="button" data-copy="code-claude">copy</button>
+              </figcaption>
+              <pre class="panel-body" id="code-claude"><code>{
   "mcpServers": {
     "openmcpart-design": {
       "command": "openmcpart",
       "args": []
     }
   }
-}</div>
-        <p class="mono" style="margin-top: 16px; font-size: 11px;">~/Library/Application Support/Claude/claude_desktop_config.json</p>
-        <div style="margin-top: 24px; display: flex; gap: 32px;" class="text-small">
-          <span>Claude config example</span>
-          <span>Cursor config example</span>
-          <span>VS Code config example</span>
+}</code></pre>
+            </figure>
+          </div>
+
+          <div class="tab-panel" role="tabpanel" id="panel-cursor" aria-labelledby="tab-cursor" data-panel hidden>
+            <figure class="panel">
+              <figcaption class="panel-head">
+                <span class="panel-title">.cursor/mcp.json</span>
+                <button class="copy-btn" type="button" data-copy="code-cursor">copy</button>
+              </figcaption>
+              <pre class="panel-body" id="code-cursor"><code>{
+  "mcpServers": {
+    "openmcpart-design": {
+      "command": "openmcpart",
+      "args": []
+    }
+  }
+}</code></pre>
+            </figure>
+          </div>
+
+          <div class="tab-panel" role="tabpanel" id="panel-vscode" aria-labelledby="tab-vscode" data-panel hidden>
+            <figure class="panel">
+              <figcaption class="panel-head">
+                <span class="panel-title">.vscode/mcp.json</span>
+                <button class="copy-btn" type="button" data-copy="code-vscode">copy</button>
+              </figcaption>
+              <pre class="panel-body" id="code-vscode"><code>{
+  "servers": {
+    "openmcpart-design": {
+      "type": "stdio",
+      "command": "openmcpart",
+      "args": []
+    }
+  }
+}</code></pre>
+            </figure>
+          </div>
+        </div>
+
+        <div class="setup-notes mono mono-lower">
+          <span>uvxで使う場合 — command: "uvx" / args: ["openmcpart"]</span>
+          <a href="../examples/claude_desktop_config.json">examples/claude_desktop_config.json</a>
+          <a href="../examples/cursor_mcp.json">examples/cursor_mcp.json</a>
+          <a href="../examples/vscode_mcp.json">examples/vscode_mcp.json</a>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
+
+    <!-- Playground CTA ------------------------------------------------- -->
+    <section class="band-ink" aria-labelledby="cta-title">
+      <div class="container cta-inner">
+        <div class="cta-main">
+          <p class="eyebrow">
+            <svg class="regmark" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1">
+              <circle cx="8" cy="8" r="4.25"/>
+              <path d="M8 1v3.5M8 11.5V15M1 8h3.5M11.5 8H15"/>
+            </svg>
+            Playground
+          </p>
+          <h2 id="cta-title">触って、<br>確かめる。</h2>
+          <p class="lede">
+            5つのサンプルをブラウザで試せます。ここは独立したJavaScriptデモであり、MCPサーバーとの実装一致は保証しません。全19ツールはMCPクライアントで、監査はCLIでお試しください。
+          </p>
+        </div>
+        <div class="cta-side">
+          <a class="btn btn-on-ink" href="./playground.html">Playgroundを開く</a>
+          <a class="btn btn-ghost-ink" href="https://github.com/hrfrutrd-dev/openmcpart" target="_blank" rel="noopener noreferrer">GitHubで見る</a>
+          <p class="mono mono-lower dim-ink">5 examples · standalone · no server</p>
+        </div>
+      </div>
+    </section>
   </main>
 
-  <!-- Footer - Small, mono -->
-  <footer class="footer container">
-    <div class="grid-12">
-      <div class="col-5">
-        <p>openmcpart — Design Toolkit & MCP Server</p>
-        <p style="margin-top: 8px;">紙とインク。0.5pxの線で区切る。AIっぽくない、洗練されたUIのためのMCP。</p>
+  <!-- Footer ----------------------------------------------------------- -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="./index.html">
+          <svg class="brand-mark" viewBox="0 0 16 16" aria-hidden="true">
+            <circle cx="8" cy="8" r="6.6" fill="none" stroke="currentColor" stroke-width="1.4"/>
+            <path d="M8 1.4a6.6 6.6 0 0 1 0 13.2z" fill="currentColor"/>
+          </svg>
+          <span class="brand-name">openmcpart</span>
+        </a>
+        <p class="footer-tagline">
+          デザイン支援と読み取り専用のローカル監査を、MCPで。提案に根拠を添え、好みと欠陥を分けて扱う。
+        </p>
       </div>
-      <div class="col-7" style="display: flex; gap: 48px;">
-        <div>
-          <p class="mono" style="margin-bottom: 12px; color: var(--ink);">Links</p>
-          <p><a href="./playground.html">Playground</a><br>
-          <a href="https://github.com/hrfrutrd-dev/openmcpart">GitHub</a><br>
-          <a href="https://modelcontextprotocol.io">MCP Spec</a></p>
-        </div>
-        <div>
-          <p class="mono" style="margin-bottom: 12px; color: var(--ink);">Principles</p>
-          <p>Paper #fdfcfa<br>
-          Ink #121212<br>
-          Hairline 0.5px<br>
-          Radius 0px<br>
-          Whitespace 160px</p>
-        </div>
-        <div>
-          <p class="mono" style="margin-bottom: 12px; color: var(--ink);">Avoids</p>
-          <p>Purple gradient<br>
-          24px radius<br>
-          Shadow<br>
-          ✨ Magic<br>
-          Centered blob</p>
-        </div>
+
+      <nav class="footer-col" aria-label="サイト内">
+        <h2>Navigate</h2>
+        <ul>
+          <li><a href="./index.html">Index</a></li>
+          <li><a href="./playground.html">Playground</a></li>
+          <li><a href="https://github.com/hrfrutrd-dev/openmcpart" target="_blank" rel="noopener noreferrer">GitHub&nbsp;↗</a></li>
+        </ul>
+      </nav>
+
+      <div class="footer-col">
+        <h2>Resources</h2>
+        <ul>
+          <li><a href="../README.md">README</a></li>
+          <li><a href="../docs/USAGE_JA.md">Usage</a></li>
+          <li><a href="../docs/ARCHITECTURE.md">Architecture</a></li>
+          <li><a href="../AGENTS.md">AGENTS.md</a></li>
+          <li><a href="../examples/design/index.html">Design examples</a></li>
+          <li><a href="../examples/prompts/README.md">Agent prompts</a></li>
+          <li><a href="https://modelcontextprotocol.io" target="_blank" rel="noopener noreferrer">MCP Spec&nbsp;↗</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-colophon">
+        <h2 class="mono">Colophon</h2>
+        <p class="colophon-line"><span class="sample sample-display" aria-hidden="true">Ag</span>Instrument Serif — display</p>
+        <p class="colophon-line"><span class="sample sample-jp" aria-hidden="true">紙</span>Shippori Mincho — 日本語見出し</p>
+        <p class="colophon-line"><span class="sample sample-body" aria-hidden="true">Ag</span>Inter Tight · Noto Sans JP — 本文</p>
+        <p class="colophon-line"><span class="sample sample-mono" aria-hidden="true">Ag</span>Fragment Mono — 記号と数値</p>
       </div>
     </div>
-    <div style="margin-top: 48px; padding-top: 24px; border-top: 0.5px solid var(--hairline); display: flex; justify-content: space-between;">
-      <span>© 2026 openmcpart — MIT</span>
-      <span>Paper &amp; Ink is one optional profile; choose the style that fits.</span>
+
+    <div class="container footer-base">
+      <span>© 2026 openmcpart · MIT License</span>
+      <span>Paper &amp; Ink — optional profile, not a rule</span>
     </div>
   </footer>
 

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>カード — design examples — openmcpart</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fragment+Mono&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500&family=Noto+Sans+JP:wght@400;500&family=Shippori+Mincho:wght@500;600&display=swap">
+  <link rel="stylesheet" href="../../web/css/style.css">
+  <link rel="stylesheet" href="../_example.css">
+</head>
+<body class="grain">
+  <header class="site-header">
+    <div class="container site-header-inner">
+      <a class="brand" href="../index.html">
+        <svg class="brand-mark" viewBox="0 0 16 16" aria-hidden="true">
+          <circle cx="8" cy="8" r="6.6" fill="none" stroke="currentColor" stroke-width="1.4"/>
+          <path d="M8 1.4a6.6 6.6 0 0 1 0 13.2z" fill="currentColor"/>
+        </svg>
+        <span class="brand-name">openmcpart</span>
+        <span class="mono dim">examples</span>
+      </a>
+      <nav class="site-nav" aria-label="Examples">
+        <a href="../index.html">Catalog</a>
+        <a href="../../web/index.html">Site</a>
+        <a href="https://github.com/hrfrutrd-dev/openmcpart" target="_blank" rel="noopener noreferrer">GitHub&nbsp;↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="example-main">
+    <section class="example-intro container">
+      <p class="eyebrow">Component 02 — Card</p>
+      <h1>カード</h1>
+      <p class="lede measure">
+        カードは「面と線」でつくる。影で浮かせるのは、浮かせる理由（重なり・優先度）があるときだけ。
+        hover は枠の色が変化するだけで、位置は一切動かない。
+      </p>
+    </section>
+
+    <section class="container">
+      <h2 class="sr-only">Before / After の比較</h2>
+      <div class="split">
+        <div class="split-pane split-pane--before">
+          <div class="split-head">
+            <span class="mono">card / generic</span>
+            <span class="verdict">Before</span>
+          </div>
+          <div class="split-stage">
+            <div class="gx-stage" style="display:grid;gap:16px;width:100%;max-width:360px">
+              <div class="gx-card">
+                <h3>Analytics</h3>
+                <p>Track your growth with beautiful real-time charts and insights.</p>
+              </div>
+              <div class="gx-card">
+                <h3>Collaboration</h3>
+                <p>Work together seamlessly with your whole team in one place.</p>
+              </div>
+            </div>
+          </div>
+          <div class="split-notes">
+            <h3>何が起きていないか</h3>
+            <ul>
+              <li>radius 16px ＋ shadow-lg が「全部同じカード」の印</li>
+              <li>2枚のカードが同じ形・同じ影で、優先度の差がない</li>
+              <li>文言が seamless / beautiful 系の形容詞だけ</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="split-pane split-pane--after">
+          <div class="split-head">
+            <span class="mono">card / paper-ink</span>
+            <span class="verdict">After</span>
+          </div>
+          <div class="split-stage split-stage--top">
+            <div style="display:grid;gap:16px;width:100%">
+              <article class="card">
+                <p class="mono dim">Metrics</p>
+                <h3 style="margin-top:8px">直近7日の閲覧数</h3>
+                <p class="text-small" style="margin-top:8px">42,180 pv（前週比 +6.2%）。うちモバイルが61%。</p>
+              </article>
+              <article class="card" style="background:var(--ink);color:var(--paper);border-color:var(--ink)">
+                <p class="mono" style="color:#8a8680">Alert</p>
+                <h3 style="margin-top:8px;color:var(--paper)">コントラスト未達が1件</h3>
+                <p class="text-small" style="margin-top:8px;color:#b9b5ad">theme.css:88 — <code style="background:#2c2c2c;border-color:#4a4a4a;color:var(--paper)">#a8a5a0</code> が 2.24:1。修正案を監査レポートに添付。</p>
+              </article>
+            </div>
+          </div>
+          <div class="split-notes">
+            <h3>なぜこうしたか</h3>
+            <ul>
+              <li>枠は hairline 0.5px、角0。影なしでも面はちゃんと見える</li>
+              <li>2枚目の inverted（ink 面）が「注意」の優先度を担う。色数を増やさない</li>
+              <li>mono ラベル＋数値という、密度のある情報構造</li>
+              <li>hover は枠が <code>--ink</code> に。カード内は動かない</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <dl class="rules">
+        <div class="rules-row">
+          <dt>仕様</dt>
+          <dd><strong>背景 paper / 枠 hairline 0.5px / 角 0 / padding 32px / 影なし</strong> — hover は枠色のみ120ms。</dd>
+        </div>
+        <div class="rules-row">
+          <dt>優先度のつけ方</dt>
+          <dd>影ではなく <strong>面の反転（ink）</strong>か、枠の太さ・余白で差をつける。色を増やさない。</dd>
+        </div>
+        <div class="rules-row">
+          <dt>密度</dt>
+          <dd>1枚のカードに見出し1・数値・補助1。カードを薄く並べるより、1枚に情報を入れる。</dd>
+        </div>
+        <div class="rules-row">
+          <dt>検証</dt>
+          <dd><code>openmcpart slop</code> が soft-shadow / oversized-radius を0にすること。</dd>
+        </div>
+      </dl>
+    </section>
+  </main>
+
+  <footer class="container example-footer">
+    <span>examples/design — card</span>
+    <span><a href="button.html">← Prev: button</a> · <a href="navigation.html">Next: navigation →</a></span>
+  </footer>
+</body>
+</html>

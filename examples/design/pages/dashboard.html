@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard — design examples — openmcpart</title>
+  <meta name="description" content="監査ダッシュボードの参照実装。高密度のデータ画面をヘアラインと等幅で組む。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fragment+Mono&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500&family=Noto+Sans+JP:wght@400;500&family=Shippori+Mincho:wght@500;600&display=swap">
+  <link rel="stylesheet" href="../../web/css/style.css">
+</head>
+<body class="grain">
+  <a class="skip-link" href="#main">本文へスキップ</a>
+
+  <header class="site-header">
+    <div class="container site-header-inner">
+      <a class="brand" href="../index.html">
+        <svg class="brand-mark" viewBox="0 0 16 16" aria-hidden="true">
+          <circle cx="8" cy="8" r="6.6" fill="none" stroke="currentColor" stroke-width="1.4"/>
+          <path d="M8 1.4a6.6 6.6 0 0 1 0 13.2z" fill="currentColor"/>
+        </svg>
+        <span class="brand-name">openmcpart</span>
+        <span class="mono dim">dashboard</span>
+      </a>
+      <nav class="site-nav" aria-label="Examples">
+        <a href="../index.html">Catalog</a>
+        <a href="landing.html">Landing</a>
+        <a href="editorial.html">Editorial</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+    <section class="example-intro" style="padding-bottom:0">
+      <p class="eyebrow">Paper &amp; Ink — Page B</p>
+      <h1 style="font-size:clamp(32px,4vw,48px)">監査ダッシュボード</h1>
+      <p class="lede measure">
+        データ画面は「カードの集合」にしない。数しない。数値の帯、フィルタの線、表の行だけで構成し、
+        色は異常のある行にだけ足す。
+      </p>
+    </section>
+
+    <!-- Stat band: four columns divided by hairlines, not four cards -->
+    <section style="margin-top:40px;border-block:var(--rule) solid var(--hairline-2)">
+      <div class="grid-12">
+        <div class="col-3 stat-block">
+          <p class="eyebrow">Findings</p>
+          <p class="stat-value">3</p>
+          <p class="text-small dim">前回比 −2</p>
+        </div>
+        <div class="col-3 stat-block">
+          <p class="eyebrow">Contrast issues</p>
+          <p class="stat-value">1</p>
+          <p class="text-small dim">high 1 / low 0</p>
+        </div>
+        <div class="col-3 stat-block">
+          <p class="eyebrow">Files scanned</p>
+          <p class="stat-value">42</p>
+          <p class="text-small dim">css 11 / vue 27 / html 4</p>
+        </div>
+        <div class="col-3 stat-block">
+          <p class="eyebrow">Slop score</p>
+          <p class="stat-value">0</p>
+          <p class="text-small dim">上限 20（waiver 0）</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Toolbar: filters as controls, no pills -->
+    <section style="margin-top:32px">
+      <div class="row-6" style="justify-content:space-between;align-items:flex-end;flex-wrap:wrap">
+        <div>
+          <p class="eyebrow">Runs</p>
+          <h2 style="font-size:24px;margin-top:6px">実行履歴</h2>
+        </div>
+        <div class="row-6">
+          <div class="field" style="min-width:180px">
+            <label for="dash-filter">重大度</label>
+            <select id="dash-filter">
+              <option>すべて</option>
+              <option>high のみ</option>
+              <option>medium 以上</option>
+            </select>
+          </div>
+          <div class="field" style="min-width:180px">
+            <label for="dash-path">パス</label>
+            <input id="dash-path" type="search" placeholder="src/">
+          </div>
+          <button class="btn btn-primary" type="button" style="align-self:flex-end">再実行</button>
+        </div>
+      </div>
+
+      <div style="margin-top:24px;overflow-x:auto">
+        <table class="table">
+          <caption class="sr-only">監査実行の履歴</caption>
+          <thead>
+            <tr>
+              <th scope="col">Run</th>
+              <th scope="col">Target</th>
+              <th scope="col">Findings</th>
+              <th scope="col">Score</th>
+              <th scope="col">Duration</th>
+              <th scope="col">Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row"><span class="mono">#128</span></th>
+              <td><code>src/</code></td>
+              <td class="num">3</td>
+              <td class="num">0</td>
+              <td class="num">0.8s</td>
+              <td><span class="mono dim">pass</span></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="mono">#127</span></th>
+              <td><code>src/</code></td>
+              <td class="num">5</td>
+              <td class="num">4</td>
+              <td class="num">0.9s</td>
+              <td><span class="mono" style="color:var(--accent-ink)">waived</span></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="mono">#126</span></th>
+              <td><code>web/</code></td>
+              <td class="num">0</td>
+              <td class="num">0</td>
+              <td class="num">0.3s</td>
+              <td><span class="mono dim">pass</span></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="mono">#125</span></th>
+              <td><code>src/</code></td>
+              <td class="num">1</td>
+              <td class="num">0</td>
+              <td class="num">0.8s</td>
+              <td><span class="mono dim">fixed</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Two columns: finding detail + token ledger -->
+    <section class="grid-12" style="margin-top:56px">
+      <div class="col-7">
+        <p class="eyebrow">Open finding</p>
+        <h2 style="font-size:24px;margin-top:6px">text-contrast-low</h2>
+        <div class="report" style="margin-top:16px">
+          <div class="report-head">
+            <span class="mono">src/theme.css:88</span>
+            <span class="mono dim">confidence 0.92</span>
+          </div>
+          <div class="report-body">
+            <ul>
+              <li><strong>Ratio:</strong> 2.24:1 — 目安の 4.5:1 を下回る</li>
+              <li><strong>Fix:</strong> <code>--ink-3</code>（#716d64）へ。紙色背景で 5.02:1</li>
+              <li><strong>Reference:</strong> WCAG 2.2 SC 1.4.3</li>
+            </ul>
+            <div class="row-6" style="margin-top:20px">
+              <button class="btn btn-primary" type="button">修正を適用</button>
+              <button class="btn btn-secondary" type="button">waiver を書く</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-5">
+        <p class="eyebrow">Token ledger</p>
+        <h2 style="font-size:24px;margin-top:6px">トークン使用量</h2>
+        <dl class="proof-rows" style="margin-top:16px;border-top:var(--rule) solid var(--hairline-2)">
+          <div class="proof-row">
+            <dt>ink / ink-2 / ink-3</dt>
+            <dd>41 / 12 / 9</dd>
+          </div>
+          <div class="proof-row">
+            <dt>paper / paper-2</dt>
+            <dd>18 / 7</dd>
+          </div>
+          <div class="proof-row">
+            <dt>accent-ink</dt>
+            <dd>3</dd>
+          </div>
+          <div class="proof-row">
+            <dt>ad-hoc hex</dt>
+            <dd>0</dd>
+          </div>
+          <div class="proof-row">
+            <dt>gradients</dt>
+            <dd>0</dd>
+          </div>
+        </dl>
+        <p class="text-small dim" style="margin-top:16px">
+          ad-hoc hex が0であることを、レビューの1項目にする。値は必ずトークンから引く。
+        </p>
+      </div>
+    </section>
+
+    <!-- Empty state with next action -->
+    <section style="margin-top:56px">
+      <div style="border:var(--rule) dashed var(--hairline-2);padding:48px 32px;text-align:center">
+        <svg width="40" height="40" viewBox="0 0 16 16" aria-hidden="true" style="color:var(--ink-3)">
+          <rect x="1.5" y="3" width="13" height="10" fill="none" stroke="currentColor" stroke-width="1.2"/>
+          <path d="M1.5 9h4l1.5 2h2l1.5-2h4" fill="none" stroke="currentColor" stroke-width="1.2"/>
+        </svg>
+        <p class="mono dim" style="margin-top:16px">No waivers on this project</p>
+        <p class="text-small" style="margin-top:8px;color:var(--ink-3)">
+          意図的に残す欠陥があるときは、理由と参照（WCAG の番号や issue リンク）を1行添える。
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container example-footer" style="margin-top:64px">
+    <span>examples/design — dashboard</span>
+    <span><a href="landing.html">← Prev: landing</a> · <a href="editorial.html">Next: editorial →</a></span>
+  </footer>
+</body>
+</html>

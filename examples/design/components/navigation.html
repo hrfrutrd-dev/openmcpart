@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ナビゲーション — design examples — openmcpart</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fragment+Mono&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500&family=Noto+Sans+JP:wght@400;500&family=Shippori+Mincho:wght@500;600&display=swap">
+  <link rel="stylesheet" href="../../web/css/style.css">
+  <link rel="stylesheet" href="../_example.css">
+</head>
+<body class="grain">
+  <header class="site-header">
+    <div class="container site-header-inner">
+      <a class="brand" href="../index.html">
+        <svg class="brand-mark" viewBox="0 0 16 16" aria-hidden="true">
+          <circle cx="8" cy="8" r="6.6" fill="none" stroke="currentColor" stroke-width="1.4"/>
+          <path d="M8 1.4a6.6 6.6 0 0 1 0 13.2z" fill="currentColor"/>
+        </svg>
+        <span class="brand-name">openmcpart</span>
+        <span class="mono dim">examples</span>
+      </a>
+      <nav class="site-nav" aria-label="Examples">
+        <a href="../index.html">Catalog</a>
+        <a href="../../web/index.html">Site</a>
+        <a href="https://github.com/hrfrutrd-dev/openmcpart" target="_blank" rel="noopener noreferrer">GitHub&nbsp;↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="example-main">
+    <section class="example-intro container">
+      <p class="eyebrow">Component 03 — Navigation</p>
+      <h1>ナビゲーション</h1>
+      <p class="lede measure">
+        ヘッダーは「いまどこか」を線で示す場所。グラスのぼかしやドロップシャドウは使わず、
+        背景は不透明の紙色。現在地は下線と色で。
+      </p>
+    </section>
+
+    <section class="container">
+      <h2 class="sr-only">Before / After の比較</h2>
+      <div class="split">
+        <div class="split-pane split-pane--before">
+          <div class="split-head">
+            <span class="mono">nav / generic</span>
+            <span class="verdict">Before</span>
+          </div>
+          <div class="split-stage split-stage--top" style="background:#f3f4f6">
+            <div class="gx-stage" style="width:100%">
+              <div class="gx-nav">
+                <span class="gx-logo">Acme</span>
+                <nav class="gx-links" aria-label="Generic">
+                  <a href="#features">Features</a>
+                  <a href="#pricing">Pricing</a>
+                  <a href="#blog">Blog</a>
+                </nav>
+                <button class="gx-btn" type="button" style="padding:9px 18px;font-size:13px">Sign up</button>
+              </div>
+            </div>
+          </div>
+          <div class="split-notes">
+            <h3>何が起きていないか</h3>
+            <ul>
+              <li>backdrop-filter のグラス表現。背景が透けると読みやすさが画面に依存する</li>
+              <li>角16px のヘッダーは「浮いている箱」になり、ページの線の設計と噛み合わない</li>
+              <li>現在地を示す手がかりがどこにもない</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="split-pane split-pane--after">
+          <div class="split-head">
+            <span class="mono">nav / paper-ink</span>
+            <span class="verdict">After</span>
+          </div>
+          <div class="split-stage split-stage--top" style="background:var(--paper)">
+            <div style="width:100%;border:var(--rule) solid var(--hairline-2)">
+              <div class="site-header" style="position:static;border-bottom:var(--rule) solid var(--hairline)">
+                <div class="site-header-inner" style="padding-inline:16px">
+                  <a class="brand" href="#top">
+                    <svg class="brand-mark" viewBox="0 0 16 16" aria-hidden="true">
+                      <circle cx="8" cy="8" r="6.6" fill="none" stroke="currentColor" stroke-width="1.4"/>
+                      <path d="M8 1.4a6.6 6.6 0 0 1 0 13.2z" fill="currentColor"/>
+                    </svg>
+                    <span class="brand-name" style="font-size:17px">Acme</span>
+                  </a>
+                  <nav class="site-nav" aria-label="After">
+                    <a href="#features">Features</a>
+                    <a href="#pricing" aria-current="page">Pricing</a>
+                    <a href="#blog">Blog</a>
+                  </nav>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="split-notes">
+            <h3>なぜこうしたか</h3>
+            <ul>
+              <li>背景は不透明の paper。どこを読んでも同じ見え方</li>
+              <li>下線 0.5px がヘッダーの境界。ページ全体の線の太さと同一</li>
+              <li>現在地は <code>aria-current</code> ＋下線。色だけに頼らない</li>
+              <li>ナビ文字は mono 11px uppercase — 数値・ラベル系と同じ声</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <dl class="rules">
+        <div class="rules-row">
+          <dt>仕様</dt>
+          <dd><strong>高さ 64px / sticky / 背景 paper 不透明 / 下線 0.5px</strong> — スクロール後は下線が <code>--hairline-2</code> に。状態は線で伝える。</dd>
+        </div>
+        <div class="rules-row">
+          <dt>現在地</dt>
+          <dd><code>aria-current="page"</code> を付け、下線＋<code>--ink</code> 色。ホバーだけで現在地を隠さない。</dd>
+        </div>
+        <div class="rules-row">
+          <dt>禁止</dt>
+          <dd>backdrop-filter、角丸付きヘッダー、ドロップシャドウ。ヘッダーは面ではなく帯。</dd>
+        </div>
+        <div class="rules-row">
+          <dt>検証</dt>
+          <dd><code>openmcpart slop</code> が glassmorphism を0にすること。モバイルでナビが潰れないこと（≤560px で間隔を詰める）。</dd>
+        </div>
+      </dl>
+    </section>
+  </main>
+
+  <footer class="container example-footer">
+    <span>examples/design — navigation</span>
+    <span><a href="card.html">← Prev: card</a> · <a href="hero.html">Next: hero →</a></span>
+  </footer>
+</body>
+</html>
